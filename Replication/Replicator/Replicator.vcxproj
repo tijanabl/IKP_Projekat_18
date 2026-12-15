@@ -131,6 +131,7 @@
     <ClCompile Include="Replicator.cpp" />
     <ClCompile Include="RequestIndex.cpp" />
     <ClCompile Include="SeenIndex.cpp" />
+    <ClCompile Include="WorkerPool.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.vcxproj">
@@ -151,6 +152,7 @@
     <ClInclude Include="ProcessRegistry.h" />
     <ClInclude Include="RequestIndex.h" />
     <ClInclude Include="SeenIndex.h" />
+    <ClInclude Include="WorkerPool.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

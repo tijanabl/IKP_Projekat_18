@@ -130,6 +130,7 @@
     <ClCompile Include="..\Replicator\ProcessRegistry.cpp" />
     <ClCompile Include="..\Replicator\RequestIndex.cpp" />
     <ClCompile Include="..\Replicator\SeenIndex.cpp" />
+    <ClCompile Include="..\Replicator\WorkerPool.cpp" />
     <ClCompile Include="BufferPoolTests.cpp" />
     <ClCompile Include="DeviceHistoryTests.cpp" />
     <ClCompile Include="DeviceIndexTests.cpp" />
@@ -145,6 +146,7 @@
     <ClCompile Include="SeenIndexTests.cpp" />
     <ClCompile Include="SocketUtilsTests.cpp" />
     <ClCompile Include="UnitTests.cpp" />
+    <ClCompile Include="WorkerPoolTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.vcxproj">

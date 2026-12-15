@@ -40,3 +40,7 @@ void TestMessageFramingCommunication();
 
 void TestProcessRegistry();
 void TestProcessRegistryConcurrency();
+
+void TestWorkerPool();
+void TestWorkerPoolFullQueue();
+void TestWorkerPoolConcurrency();

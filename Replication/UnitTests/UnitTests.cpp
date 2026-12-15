@@ -99,6 +99,18 @@ int main()
         << std::endl;
     TestProcessRegistryConcurrency();
 
+    std::cout << "\n=== WORKER POOL TESTS ==="
+        << std::endl;
+    TestWorkerPool();
+
+    std::cout << "\n=== WORKER POOL FULL QUEUE TESTS ==="
+        << std::endl;
+    TestWorkerPoolFullQueue();
+
+    std::cout << "\n=== WORKER POOL CONCURRENCY TESTS ==="
+        << std::endl;
+    TestWorkerPoolConcurrency();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;
