@@ -53,3 +53,10 @@ void TestReplicationHandlerSendData();
 void TestReplicationHandlerReceiveData();
 void TestReplicationHandlerOrdering();
 void TestReplicationHandlerLostAcknowledgment();
+
+void TestQueryHandlerLocalRequest();
+void TestQueryHandlerDeviceNumbers();
+void TestQueryHandlerDeviceData();
+void TestQueryHandlerMultipartResponse();
+void TestQueryHandlerUnavailableAndTimeout();
+void TestQueryHandlerLargeDeviceList();

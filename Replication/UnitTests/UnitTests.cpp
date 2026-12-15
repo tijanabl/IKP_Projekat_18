@@ -139,6 +139,30 @@ int main()
         << std::endl;
     TestReplicationHandlerLostAcknowledgment();
 
+    std::cout << "\n=== QUERY LOCAL REQUEST TESTS ==="
+        << std::endl;
+    TestQueryHandlerLocalRequest();
+
+    std::cout << "\n=== QUERY DEVICE NUMBERS TESTS ==="
+        << std::endl;
+    TestQueryHandlerDeviceNumbers();
+
+    std::cout << "\n=== QUERY DEVICE DATA TESTS ==="
+        << std::endl;
+    TestQueryHandlerDeviceData();
+
+    std::cout << "\n=== QUERY MULTIPART RESPONSE TESTS ==="
+        << std::endl;
+    TestQueryHandlerMultipartResponse();
+
+    std::cout << "\n=== QUERY TIMEOUT TESTS ==="
+        << std::endl;
+    TestQueryHandlerUnavailableAndTimeout();
+
+    std::cout << "\n=== QUERY LARGE DEVICE LIST TESTS ==="
+        << std::endl;
+    TestQueryHandlerLargeDeviceList();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;
