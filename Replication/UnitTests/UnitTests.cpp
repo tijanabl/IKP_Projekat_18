@@ -1,0 +1,68 @@
+#include <iostream>
+#include "Tests.h"
+
+int main()
+{
+    std::cout << "=== HASH MAP TESTS ===" << std::endl;
+    TestHashMap();
+
+    std::cout << "\n=== LINKED LIST TESTS ===" << std::endl;
+    TestLinkedList();
+
+    std::cout << "\n=== BUFFER POOL TESTS ===" << std::endl;
+    TestBufferPool();
+
+    std::cout << "\n=== BUFFER POOL CONCURRENCY TESTS ==="
+        << std::endl;
+    TestBufferPoolConcurrency();
+
+    std::cout << "\n=== SEEN INDEX TESTS ===" << std::endl;
+    TestSeenIndex();
+
+    std::cout << "\n=== SEEN INDEX CONCURRENCY TESTS ==="
+        << std::endl;
+    TestSeenIndexConcurrency();
+
+    std::cout << "\n=== PENDING INDEX TESTS ===" << std::endl;
+    TestPendingIndex();
+
+    std::cout << "\n=== PENDING INDEX CONCURRENCY TESTS ==="
+        << std::endl;
+    TestPendingIndexConcurrency();
+
+    std::cout << "\n=== HOLDBACK INDEX TESTS ===" << std::endl;
+    TestHoldbackIndex();
+
+    std::cout << "\n=== HOLDBACK INDEX CONCURRENCY TESTS ==="
+        << std::endl;
+    TestHoldbackIndexConcurrency();
+
+    std::cout << "\n=== DEVICE HISTORY TESTS ===" << std::endl;
+    TestDeviceHistory();
+
+    std::cout << "\n=== DEVICE HISTORY CONCURRENCY TESTS ==="
+        << std::endl;
+    TestDeviceHistoryConcurrency();
+
+    std::cout << "\n=== DEVICE INDEX TESTS ===" << std::endl;
+    TestDeviceIndex();
+
+    std::cout << "\n=== DEVICE INDEX CONCURRENCY TESTS ==="
+        << std::endl;
+    TestDeviceIndexConcurrency();
+
+    std::cout << "\n=== REQUEST INDEX TESTS ===" << std::endl;
+    TestRequestIndex();
+
+    std::cout << "\n=== REQUEST INDEX TIMEOUT TESTS ==="
+        << std::endl;
+    TestRequestIndexTimeout();
+
+    std::cout << "\n=== REQUEST INDEX CONCURRENCY TESTS ==="
+        << std::endl;
+    TestRequestIndexConcurrency();
+
+    std::cout << "\nAll tests passed!" << std::endl;
+
+    return 0;
+}
