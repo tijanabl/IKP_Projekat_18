@@ -91,6 +91,14 @@ int main()
         << std::endl;
     TestMessageFramingCommunication();
 
+    std::cout << "\n=== PROCESS REGISTRY TESTS ==="
+        << std::endl;
+    TestProcessRegistry();
+
+    std::cout << "\n=== PROCESS REGISTRY CONCURRENCY TESTS ==="
+        << std::endl;
+    TestProcessRegistryConcurrency();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

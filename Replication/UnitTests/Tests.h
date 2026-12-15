@@ -37,3 +37,6 @@ void TestSocketUtilsCommunication();
 
 void TestMessageFraming();
 void TestMessageFramingCommunication();
+
+void TestProcessRegistry();
+void TestProcessRegistryConcurrency();
