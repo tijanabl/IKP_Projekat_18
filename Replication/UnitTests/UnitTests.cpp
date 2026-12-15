@@ -123,6 +123,22 @@ int main()
         << std::endl;
     TestRegistrationHandlerPeerUnavailable();
 
+    std::cout << "\n=== REPLICATION SEND DATA TESTS ==="
+        << std::endl;
+    TestReplicationHandlerSendData();
+
+    std::cout << "\n=== REPLICATION RECEIVE DATA TESTS ==="
+        << std::endl;
+    TestReplicationHandlerReceiveData();
+
+    std::cout << "\n=== REPLICATION ORDERING TESTS ==="
+        << std::endl;
+    TestReplicationHandlerOrdering();
+
+    std::cout << "\n=== LOST ACKNOWLEDGMENT TESTS ==="
+        << std::endl;
+    TestReplicationHandlerLostAcknowledgment();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

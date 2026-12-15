@@ -129,6 +129,7 @@
     <ClCompile Include="PendingIndex.cpp" />
     <ClCompile Include="ProcessRegistry.cpp" />
     <ClCompile Include="RegistrationHandler.cpp" />
+    <ClCompile Include="ReplicationHandler.cpp" />
     <ClCompile Include="Replicator.cpp" />
     <ClCompile Include="RequestIndex.cpp" />
     <ClCompile Include="SeenIndex.cpp" />
@@ -152,6 +153,7 @@
     <ClInclude Include="PendingIndex.h" />
     <ClInclude Include="ProcessRegistry.h" />
     <ClInclude Include="RegistrationHandler.h" />
+    <ClInclude Include="ReplicationHandler.h" />
     <ClInclude Include="RequestIndex.h" />
     <ClInclude Include="SeenIndex.h" />
     <ClInclude Include="WorkerPool.h" />

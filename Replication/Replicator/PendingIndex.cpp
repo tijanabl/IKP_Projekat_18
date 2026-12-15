@@ -201,6 +201,19 @@ bool PendingIndex::Acknowledge(
     return true;
 }
 
+bool PendingIndex::BelongsToProcess(
+    std::uint64_t messageId,
+    int processId) const
+{
+    std::lock_guard<std::mutex> lock(mutex);
+
+    const PendingMessage* message =
+        messages.Find(messageId);
+
+    return message != nullptr &&
+        message->processId == processId;
+}
+
 size_t PendingIndex::PrepareForReconnect(
     std::uint64_t newGeneration)
 {

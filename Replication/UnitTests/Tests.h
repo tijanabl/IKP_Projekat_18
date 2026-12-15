@@ -48,3 +48,8 @@ void TestWorkerPoolConcurrency();
 void TestRegistrationHandler();
 void TestRegistrationHandlerRemoteStart();
 void TestRegistrationHandlerPeerUnavailable();
+
+void TestReplicationHandlerSendData();
+void TestReplicationHandlerReceiveData();
+void TestReplicationHandlerOrdering();
+void TestReplicationHandlerLostAcknowledgment();

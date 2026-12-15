@@ -96,4 +96,9 @@ public:
 
     // Removes all pending messages and releases their memory.
     void Clear();
+
+    // Checks whether a pending message belongs to a process.
+    bool BelongsToProcess(
+        std::uint64_t messageId,
+        int processId) const;
 };
