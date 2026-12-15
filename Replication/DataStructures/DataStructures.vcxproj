@@ -22,15 +22,18 @@
     <ClInclude Include="BufferPool.h" />
     <ClInclude Include="HashMap.h" />
     <ClInclude Include="LinkedList.h" />
+    <ClInclude Include="RingBuffer.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BufferPool.cpp" />
     <ClCompile Include="HashMap.cpp" />
     <ClCompile Include="LinkedList.cpp" />
+    <ClCompile Include="RingBuffer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="HashMap.tpp" />
     <None Include="LinkedList.tpp" />
+    <None Include="RingBuffer.tpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

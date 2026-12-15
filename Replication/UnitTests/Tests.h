@@ -28,3 +28,6 @@ void TestRequestIndexConcurrency();
 
 void TestProtocol();
 void TestProtocolMaximumPayload();
+
+void TestRingBuffer();
+void TestRingBufferConcurrency();

@@ -69,6 +69,13 @@ int main()
         << std::endl;
     TestProtocolMaximumPayload();
 
+    std::cout << "\n=== RING BUFFER TESTS ===" << std::endl;
+    TestRingBuffer();
+
+    std::cout << "\n=== RING BUFFER CONCURRENCY TESTS ==="
+        << std::endl;
+    TestRingBufferConcurrency();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

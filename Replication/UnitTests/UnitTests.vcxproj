@@ -138,6 +138,7 @@
     <ClCompile Include="PendingIndexTests.cpp" />
     <ClCompile Include="ProtocolTests.cpp" />
     <ClCompile Include="RequestIndexTests.cpp" />
+    <ClCompile Include="RingBufferTests.cpp" />
     <ClCompile Include="SeenIndexTests.cpp" />
     <ClCompile Include="UnitTests.cpp" />
   </ItemGroup>

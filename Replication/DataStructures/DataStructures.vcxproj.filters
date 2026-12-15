@@ -24,6 +24,9 @@
     <ClInclude Include="BufferPool.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RingBuffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="HashMap.cpp">
@@ -35,12 +38,18 @@
     <ClCompile Include="BufferPool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="RingBuffer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="HashMap.tpp">
       <Filter>Header Files</Filter>
     </None>
     <None Include="LinkedList.tpp">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="RingBuffer.tpp">
       <Filter>Header Files</Filter>
     </None>
   </ItemGroup>
