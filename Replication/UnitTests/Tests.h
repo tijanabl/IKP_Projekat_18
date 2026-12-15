@@ -1,0 +1,27 @@
+#pragma once
+
+void TestHashMap();
+
+void TestLinkedList();
+
+void TestBufferPool();
+void TestBufferPoolConcurrency();
+
+void TestSeenIndex();
+void TestSeenIndexConcurrency();
+
+void TestPendingIndex();
+void TestPendingIndexConcurrency();
+
+void TestHoldbackIndex();
+void TestHoldbackIndexConcurrency();
+
+void TestDeviceHistory();
+void TestDeviceHistoryConcurrency();
+
+void TestDeviceIndex();
+void TestDeviceIndexConcurrency();
+
+void TestRequestIndex();
+void TestRequestIndexTimeout();
+void TestRequestIndexConcurrency();
