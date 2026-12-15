@@ -25,3 +25,6 @@ void TestDeviceIndexConcurrency();
 void TestRequestIndex();
 void TestRequestIndexTimeout();
 void TestRequestIndexConcurrency();
+
+void TestProtocol();
+void TestProtocolMaximumPayload();

@@ -62,6 +62,13 @@ int main()
         << std::endl;
     TestRequestIndexConcurrency();
 
+    std::cout << "\n=== PROTOCOL TESTS ===" << std::endl;
+    TestProtocol();
+
+    std::cout << "\n=== PROTOCOL MAXIMUM PAYLOAD TESTS ==="
+        << std::endl;
+    TestProtocolMaximumPayload();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

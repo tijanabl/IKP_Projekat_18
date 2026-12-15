@@ -136,11 +136,15 @@
     <ClCompile Include="HoldbackIndexTests.cpp" />
     <ClCompile Include="LinkedListTests.cpp" />
     <ClCompile Include="PendingIndexTests.cpp" />
+    <ClCompile Include="ProtocolTests.cpp" />
     <ClCompile Include="RequestIndexTests.cpp" />
     <ClCompile Include="SeenIndexTests.cpp" />
     <ClCompile Include="UnitTests.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Common\Common.vcxproj">
+      <Project>{b4fadf79-98e2-42a1-b58c-0226d404eff6}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\DataStructures\DataStructures.vcxproj">
       <Project>{ebae64d7-ff57-426f-9261-4268ab7ef82d}</Project>
     </ProjectReference>
