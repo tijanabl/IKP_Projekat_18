@@ -34,3 +34,6 @@ void TestRingBufferConcurrency();
 
 void TestSocketUtils();
 void TestSocketUtilsCommunication();
+
+void TestMessageFraming();
+void TestMessageFramingCommunication();

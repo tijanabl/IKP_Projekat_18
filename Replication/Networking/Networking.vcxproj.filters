@@ -18,9 +18,15 @@
     <ClInclude Include="SocketUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="MessageFraming.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SocketUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MessageFraming.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

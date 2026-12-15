@@ -135,6 +135,7 @@
     <ClCompile Include="HashMapTests.cpp" />
     <ClCompile Include="HoldbackIndexTests.cpp" />
     <ClCompile Include="LinkedListTests.cpp" />
+    <ClCompile Include="MessageFramingTests.cpp" />
     <ClCompile Include="PendingIndexTests.cpp" />
     <ClCompile Include="ProtocolTests.cpp" />
     <ClCompile Include="RequestIndexTests.cpp" />

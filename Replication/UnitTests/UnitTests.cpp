@@ -83,6 +83,14 @@ int main()
         << std::endl;
     TestSocketUtilsCommunication();
 
+    std::cout << "\n=== MESSAGE FRAMING TESTS ==="
+        << std::endl;
+    TestMessageFraming();
+
+    std::cout << "\n=== MESSAGE FRAMING COMMUNICATION TESTS ==="
+        << std::endl;
+    TestMessageFramingCommunication();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;
