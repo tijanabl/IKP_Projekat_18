@@ -44,3 +44,7 @@ void TestProcessRegistryConcurrency();
 void TestWorkerPool();
 void TestWorkerPoolFullQueue();
 void TestWorkerPoolConcurrency();
+
+void TestRegistrationHandler();
+void TestRegistrationHandlerRemoteStart();
+void TestRegistrationHandlerPeerUnavailable();

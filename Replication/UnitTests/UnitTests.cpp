@@ -111,6 +111,18 @@ int main()
         << std::endl;
     TestWorkerPoolConcurrency();
 
+    std::cout << "\n=== REGISTRATION HANDLER TESTS ==="
+        << std::endl;
+    TestRegistrationHandler();
+
+    std::cout << "\n=== REMOTE PROCESS START TESTS ==="
+        << std::endl;
+    TestRegistrationHandlerRemoteStart();
+
+    std::cout << "\n=== REGISTRATION PEER OUTAGE TESTS ==="
+        << std::endl;
+    TestRegistrationHandlerPeerUnavailable();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

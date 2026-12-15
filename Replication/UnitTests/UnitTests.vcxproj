@@ -128,6 +128,7 @@
     <ClCompile Include="..\Replicator\HoldbackIndex.cpp" />
     <ClCompile Include="..\Replicator\PendingIndex.cpp" />
     <ClCompile Include="..\Replicator\ProcessRegistry.cpp" />
+    <ClCompile Include="..\Replicator\RegistrationHandler.cpp" />
     <ClCompile Include="..\Replicator\RequestIndex.cpp" />
     <ClCompile Include="..\Replicator\SeenIndex.cpp" />
     <ClCompile Include="..\Replicator\WorkerPool.cpp" />
@@ -141,6 +142,7 @@
     <ClCompile Include="PendingIndexTests.cpp" />
     <ClCompile Include="ProcessRegistryTests.cpp" />
     <ClCompile Include="ProtocolTests.cpp" />
+    <ClCompile Include="RegistrationHandlerTests.cpp" />
     <ClCompile Include="RequestIndexTests.cpp" />
     <ClCompile Include="RingBufferTests.cpp" />
     <ClCompile Include="SeenIndexTests.cpp" />
