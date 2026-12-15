@@ -140,6 +140,7 @@
     <ClCompile Include="RequestIndexTests.cpp" />
     <ClCompile Include="RingBufferTests.cpp" />
     <ClCompile Include="SeenIndexTests.cpp" />
+    <ClCompile Include="SocketUtilsTests.cpp" />
     <ClCompile Include="UnitTests.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -148,6 +149,9 @@
     </ProjectReference>
     <ProjectReference Include="..\DataStructures\DataStructures.vcxproj">
       <Project>{ebae64d7-ff57-426f-9261-4268ab7ef82d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Networking\Networking.vcxproj">
+      <Project>{00c29257-5564-434b-a38a-7f4d43ea3a78}</Project>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

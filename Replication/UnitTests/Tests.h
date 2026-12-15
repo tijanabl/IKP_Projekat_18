@@ -31,3 +31,6 @@ void TestProtocolMaximumPayload();
 
 void TestRingBuffer();
 void TestRingBufferConcurrency();
+
+void TestSocketUtils();
+void TestSocketUtilsCommunication();

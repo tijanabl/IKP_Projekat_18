@@ -76,6 +76,13 @@ int main()
         << std::endl;
     TestRingBufferConcurrency();
 
+    std::cout << "\n=== SOCKET UTILS TESTS ===" << std::endl;
+    TestSocketUtils();
+
+    std::cout << "\n=== SOCKET COMMUNICATION TESTS ==="
+        << std::endl;
+    TestSocketUtilsCommunication();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;
