@@ -183,6 +183,21 @@ int main()
 
     TestQueryHandlerResponseOrdering();
 
+    std::cout << "\n=== LOCAL IO COMMUNICATION TESTS ==="
+        << std::endl;
+
+    TestLocalIOCommunication();
+
+    std::cout << "\n=== LOCAL IO MULTIPLE CONNECTION TESTS ==="
+        << std::endl;
+
+    TestLocalIOMultipleConnections();
+
+    std::cout << "\n=== LOCAL IO CONNECTION GENERATION TESTS ==="
+        << std::endl;
+
+    TestLocalIOConnectionGeneration();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

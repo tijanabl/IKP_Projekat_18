@@ -67,3 +67,7 @@ void TestReplicationHandlerProcessIsolation();
 
 void TestQueryHandlerProcessIsolation();
 void TestQueryHandlerResponseOrdering();
+
+void TestLocalIOCommunication();
+void TestLocalIOMultipleConnections();
+void TestLocalIOConnectionGeneration();

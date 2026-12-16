@@ -126,6 +126,8 @@
     <ClCompile Include="DeviceHistory.cpp" />
     <ClCompile Include="DeviceIndex.cpp" />
     <ClCompile Include="HoldbackIndex.cpp" />
+    <ClCompile Include="LocalConnection.cpp" />
+    <ClCompile Include="LocalIO.cpp" />
     <ClCompile Include="PendingIndex.cpp" />
     <ClCompile Include="ProcessDeviceIndex.cpp" />
     <ClCompile Include="ProcessRegistry.cpp" />
@@ -152,6 +154,8 @@
     <ClInclude Include="DeviceHistory.h" />
     <ClInclude Include="DeviceIndex.h" />
     <ClInclude Include="HoldbackIndex.h" />
+    <ClInclude Include="LocalConnection.h" />
+    <ClInclude Include="LocalIO.h" />
     <ClInclude Include="PendingIndex.h" />
     <ClInclude Include="ProcessDeviceIndex.h" />
     <ClInclude Include="ProcessRegistry.h" />
