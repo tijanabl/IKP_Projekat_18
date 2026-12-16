@@ -7,16 +7,29 @@
 #include <memory>
 #include <thread>
 #include <cstring>
+#include <Windows.h>
+#include <conio.h>
+#include <string>
 
 namespace
 {
+    HANDLE shutdownEvent = nullptr;
+
+    bool IsShutdownRequested()
+    {
+        return shutdownEvent != nullptr &&
+            WaitForSingleObject(
+                shutdownEvent,
+                0) != WAIT_TIMEOUT;
+    }
+
     struct DeviceReading
     {
         DeviceId deviceId;
         int value;
     };
 
-    bool ReadInteger(const char* prompt, int& value)
+    bool ReadManualInteger(const char* prompt, int& value)
     {
         std::cout << prompt;
 
@@ -71,6 +84,96 @@ namespace
         value = static_cast<int>(parsed);
 
         return true;
+    }
+
+    bool ReadInteger(const char* prompt, int& value)
+    {
+        if (shutdownEvent == nullptr)
+        {
+            return ReadManualInteger(prompt, value);
+        }
+
+        std::string input;
+
+        std::cout << prompt << std::flush;
+
+        while (!IsShutdownRequested())
+        {
+            if (!_kbhit())
+            {
+                std::this_thread::sleep_for(
+                    std::chrono::milliseconds(20));
+
+                continue;
+            }
+
+            int character = _getch();
+
+            if (character == 0 ||
+                character == 224)
+            {
+                _getch();
+
+                continue;
+            }
+
+            if (character == '\r')
+            {
+                std::cout << std::endl;
+
+                if (ParseInteger(input.c_str(), value))
+                {
+                    return true;
+                }
+
+                input.clear();
+
+                std::cout
+                    << "Invalid input. Try again: "
+                    << std::flush;
+
+                continue;
+            }
+
+            if (character == '\b')
+            {
+                if (!input.empty())
+                {
+                    input.pop_back();
+
+                    std::cout
+                        << "\b \b"
+                        << std::flush;
+                }
+
+                continue;
+            }
+
+            if (character == 26)
+            {
+                return false;
+            }
+
+            bool validCharacter =
+                (character >= '0' && character <= '9') ||
+                ((character == '-' || character == '+') &&
+                    input.empty());
+
+            if (validCharacter &&
+                input.size() < 32)
+            {
+                input.push_back(
+                    static_cast<char>(character));
+
+                std::cout
+                    << static_cast<char>(character)
+                    << std::flush;
+            }
+        }
+
+        std::cout << std::endl;
+
+        return false;
     }
 
     const char* GetStatusText(StatusCode status)
@@ -306,7 +409,7 @@ namespace
         ProcessClient& client,
         int replicatorId)
     {
-        while (client.IsConnected())
+        while (client.IsConnected() && !IsShutdownRequested())
         {
             PrintMenu();
 
@@ -359,9 +462,12 @@ namespace
             }
         }
 
-        std::cout
-            << "Connection to replicator closed."
-            << std::endl;
+        if (!IsShutdownRequested())
+        {
+            std::cout
+                << "Connection to replicator closed."
+                << std::endl;
+        }
     }
 
     int RunProcess(
@@ -408,7 +514,7 @@ int main(int argc, char* argv[])
 
     int processId = 0;
 
-    if (argc == 3)
+    if (argc == 3 || argc == 4)
     {
         if (!ParseInteger(
             argv[1],
@@ -456,6 +562,30 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    std::unique_ptr<void, decltype(&CloseHandle)>
+        eventOwner(nullptr, &CloseHandle);
+
+    if (argc == 4)
+    {
+        HANDLE event = OpenEventA(
+            SYNCHRONIZE,
+            FALSE,
+            argv[3]);
+
+        if (event == nullptr)
+        {
+            std::cerr
+                << "Could not open shutdown event."
+                << std::endl;
+
+            return 1;
+        }
+
+        eventOwner.reset(event);
+
+        shutdownEvent = eventOwner.get();
+    }
+
     if (!SocketUtils::Initialize())
     {
         std::cout
@@ -470,6 +600,8 @@ int main(int argc, char* argv[])
         processId);
 
     SocketUtils::Cleanup();
+
+    shutdownEvent = nullptr;
 
     return result;
 }

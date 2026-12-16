@@ -21,6 +21,8 @@ private:
     {
         HANDLE processHandle;
 
+        HANDLE shutdownEvent;
+
         DWORD systemProcessId;
 
         std::chrono::steady_clock::time_point

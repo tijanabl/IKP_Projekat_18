@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <iostream>
 
 std::size_t Supervisor::HashProcessId(
     const ProcessId& processId)
@@ -125,12 +126,39 @@ bool Supervisor::StartProcess(
         return true;
     }
 
+    std::wstring eventName =
+        L"Local\\IKP_Shutdown_" +
+        std::to_wstring(GetCurrentProcessId()) +
+        L"_" +
+        std::to_wstring(processId);
+
     std::wstring commandLine =
         L"\"" + executablePath + L"\" " +
         std::to_wstring(
             static_cast<int>(replicatorId)) +
         L" " +
-        std::to_wstring(processId);
+        std::to_wstring(processId) +
+        L" \"" + eventName + L"\"";
+
+    HANDLE shutdownEvent = CreateEventW(
+        nullptr,
+        TRUE,
+        FALSE,
+        eventName.c_str());
+
+    DWORD eventError = GetLastError();
+
+    if (shutdownEvent == nullptr)
+    {
+        return false;
+    }
+
+    if (eventError == ERROR_ALREADY_EXISTS)
+    {
+        CloseHandle(shutdownEvent);
+
+        return false;
+    }
 
     STARTUPINFOW startupInfo = {};
 
@@ -152,12 +180,16 @@ bool Supervisor::StartProcess(
 
     if (!created)
     {
+        CloseHandle(shutdownEvent);
+
         return false;
     }
 
     CloseHandle(processInfo.hThread);
 
     ManagedProcess process = {};
+
+    process.shutdownEvent = shutdownEvent;
 
     process.processHandle =
         processInfo.hProcess;
@@ -208,29 +240,61 @@ void Supervisor::CollectProcessId(
 void Supervisor::CloseManagedProcess(
     ManagedProcess& process)
 {
-    if (process.processHandle == nullptr)
+    if (process.processHandle != nullptr)
     {
-        return;
-    }
-
-    DWORD result = WaitForSingleObject(
-        process.processHandle,
-        0);
-
-    if (result == WAIT_TIMEOUT)
-    {
-        TerminateProcess(
+        DWORD result = WaitForSingleObject(
             process.processHandle,
             0);
 
-        WaitForSingleObject(
-            process.processHandle,
-            2000);
+        if (result == WAIT_TIMEOUT)
+        {
+            if (process.shutdownEvent != nullptr &&
+                SetEvent(process.shutdownEvent))
+            {
+                result = WaitForSingleObject(
+                    process.processHandle,
+                    15000);
+            }
+
+            if (result == WAIT_OBJECT_0)
+            {
+                std::cout
+                    << "Managed process "
+                    << process.systemProcessId
+                    << " stopped without forced termination."
+                    << std::endl;
+            }
+        }
+
+        if (result != WAIT_OBJECT_0)
+        {
+            std::cerr
+                << "Graceful shutdown failed for process "
+                << process.systemProcessId
+                << ". Forced termination requested."
+                << std::endl;
+
+            if (TerminateProcess(
+                process.processHandle,
+                1))
+            {
+                WaitForSingleObject(
+                    process.processHandle,
+                    2000);
+            }
+        }
+
+        CloseHandle(process.processHandle);
+
+        process.processHandle = nullptr;
     }
 
-    CloseHandle(process.processHandle);
+    if (process.shutdownEvent != nullptr)
+    {
+        CloseHandle(process.shutdownEvent);
 
-    process.processHandle = nullptr;
+        process.shutdownEvent = nullptr;
+    }
 }
 
 void Supervisor::CheckProcesses()
@@ -315,6 +379,23 @@ void Supervisor::ClearProcesses()
 
     {
         std::lock_guard<std::mutex> lock(mutex);
+
+        processIds.ForEach(
+            [](const ProcessId& processId, void* context)
+            {
+                auto* supervisor =
+                    static_cast<Supervisor*>(context);
+
+                ManagedProcess* process =
+                    supervisor->processes.Find(processId);
+
+                if (process != nullptr &&
+                    process->shutdownEvent != nullptr)
+                {
+                    SetEvent(process->shutdownEvent);
+                }
+            },
+            this);
 
         ProcessId processId = 0;
 
