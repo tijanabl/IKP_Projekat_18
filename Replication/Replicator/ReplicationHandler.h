@@ -5,7 +5,7 @@
 #include "PendingIndex.h"
 #include "SeenIndex.h"
 #include "HoldbackIndex.h"
-#include "DeviceIndex.h"
+#include "ProcessDeviceIndex.h"
 
 #include "../DataStructures/HashMap.h"
 
@@ -31,7 +31,7 @@ private:
     PendingIndex& pendingIndex;
     SeenIndex& seenIndex;
     HoldbackIndex& holdbackIndex;
-    DeviceIndex& deviceIndex;
+    ProcessDeviceIndex& deviceIndex;
 
     ReplicationLocalSender localSender;
     ReplicationPeerSender peerSender;
@@ -82,7 +82,7 @@ public:
         PendingIndex& pendingIndex,
         SeenIndex& seenIndex,
         HoldbackIndex& holdbackIndex,
-        DeviceIndex& deviceIndex,
+        ProcessDeviceIndex& deviceIndex,
         ReplicationLocalSender localSender,
         ReplicationPeerSender peerSender,
         void* context);

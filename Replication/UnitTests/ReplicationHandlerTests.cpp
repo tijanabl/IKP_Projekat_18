@@ -3,6 +3,7 @@
 #include "Tests.h"
 
 #include <cstring>
+#include <memory>
 
 namespace
 {
@@ -64,7 +65,7 @@ namespace
         PendingIndex pending;
         SeenIndex seen;
         HoldbackIndex holdback;
-        DeviceIndex devices;
+        ProcessDeviceIndex devices;
 
         ReplicationTestContext context;
 
@@ -173,7 +174,8 @@ namespace
 
 void TestReplicationHandlerSendData()
 {
-    ReplicationFixture fixture;
+    auto fixtureStorage = std::make_unique<ReplicationFixture>();
+    ReplicationFixture& fixture = *fixtureStorage;
 
     WorkItem item = CreateDataItem(
         MessageType::SEND_DATA,
@@ -348,7 +350,8 @@ void TestReplicationHandlerSendData()
 
 void TestReplicationHandlerReceiveData()
 {
-    ReplicationFixture fixture;
+    auto fixtureStorage = std::make_unique<ReplicationFixture>();
+    ReplicationFixture& fixture = *fixtureStorage;
 
     fixture.handler.OnPeerConnected(1);
 
@@ -369,7 +372,7 @@ void TestReplicationHandlerReceiveData()
 
     Check(
         fixture.devices.GetRecordCount(
-            10, count) &&
+            1, 10, count) &&
         count == 1,
         "Store received device data");
 
@@ -387,7 +390,7 @@ void TestReplicationHandlerReceiveData()
 
     Check(
         fixture.devices.GetRecordCount(
-            10, count) &&
+            1, 10, count) &&
         count == 1,
         "Do not store duplicate device data");
 
@@ -409,14 +412,15 @@ void TestReplicationHandlerReceiveData()
 
     Check(
         fixture.devices.GetRecordCount(
-            10, count) &&
+            1, 10, count) &&
         count == 1,
         "Preserve duplicate protection after reconnect");
 }
 
 void TestReplicationHandlerOrdering()
 {
-    ReplicationFixture fixture;
+    auto fixtureStorage = std::make_unique<ReplicationFixture>();
+    ReplicationFixture& fixture = *fixtureStorage;
 
     fixture.handler.OnPeerConnected(1);
 
@@ -445,7 +449,7 @@ void TestReplicationHandlerOrdering()
 
     Check(
         fixture.holdback.Size() == 2 &&
-        fixture.devices.GetDeviceCount() == 0,
+        fixture.devices.GetDeviceCount(1) == 0,
         "Do not store out-of-order messages prematurely");
 
     Check(
@@ -469,7 +473,7 @@ void TestReplicationHandlerOrdering()
 
     Check(
         fixture.devices.GetData(
-            10,
+            1, 10,
             CollectStoredValue,
             &values),
         "Retrieve replicated device history");
@@ -495,7 +499,8 @@ void TestReplicationHandlerOrdering()
 
 void TestReplicationHandlerLostAcknowledgment()
 {
-    ReplicationFixture fixture;
+    auto fixtureStorage = std::make_unique<ReplicationFixture>();
+    ReplicationFixture& fixture = *fixtureStorage;
 
     fixture.handler.OnPeerConnected(1);
 
@@ -529,7 +534,7 @@ void TestReplicationHandlerLostAcknowledgment()
 
     Check(
         fixture.devices.GetRecordCount(
-            10, count) &&
+            1, 10, count) &&
         count == 1,
         "Retransmission does not duplicate stored data");
 
@@ -539,3 +544,60 @@ void TestReplicationHandlerLostAcknowledgment()
         .header.messageId == 500,
         "Acknowledge retransmitted data");
 }
+
+
+void TestReplicationHandlerProcessIsolation()
+{
+    auto fixtureStorage = std::make_unique<ReplicationFixture>();
+    ReplicationFixture& fixture = *fixtureStorage;
+
+    fixture.handler.OnPeerConnected(1);
+
+    WorkItem first = CreateDataItem(
+        MessageType::DATA,
+        MessageSource::PEER,
+        1, 100, 1, 100);
+
+    WorkItem second = CreateDataItem(
+        MessageType::DATA,
+        MessageSource::PEER,
+        2, 200, 1, 200);
+
+    Check(
+        fixture.handler.Handle(first),
+        "Replicate data for first process");
+
+    Check(
+        fixture.handler.Handle(second),
+        "Replicate data for second process");
+
+    std::size_t firstCount = 0;
+    std::size_t secondCount = 0;
+
+    Check(
+        fixture.devices.GetRecordCount(
+            1, 10, firstCount) &&
+        firstCount == 1,
+        "Store first process record separately");
+
+    Check(
+        fixture.devices.GetRecordCount(
+            2, 10, secondCount) &&
+        secondCount == 1,
+        "Store second process record separately");
+
+    Check(
+        fixture.devices.GetProcessCount() == 2,
+        "Maintain independent replicated process data");
+
+    Check(
+        fixture.handler.Handle(first),
+        "Handle duplicate first process message");
+
+    Check(
+        fixture.devices.GetRecordCount(
+            1, 10, firstCount) &&
+        firstCount == 1,
+        "Do not duplicate isolated process data");
+}
+

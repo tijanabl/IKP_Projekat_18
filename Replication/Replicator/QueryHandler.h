@@ -3,7 +3,7 @@
 #include "WorkerPool.h"
 #include "ProcessRegistry.h"
 #include "RequestIndex.h"
-#include "DeviceIndex.h"
+#include "ProcessDeviceIndex.h"
 
 #include "../DataStructures/HashMap.h"
 
@@ -28,6 +28,7 @@ private:
         SOCKET socket;
         ConnectionGeneration generation;
         RequestId originalRequestId;
+        SequenceNumber nextPart;
     };
 
     struct DataResponseContext
@@ -41,7 +42,7 @@ private:
 
     ProcessRegistry& registry;
     RequestIndex& requestIndex;
-    DeviceIndex& deviceIndex;
+    ProcessDeviceIndex& deviceIndex;
 
     QueryLocalSender localSender;
     QueryPeerSender peerSender;
@@ -97,7 +98,7 @@ public:
         ReplicatorId replicatorId,
         ProcessRegistry& registry,
         RequestIndex& requestIndex,
-        DeviceIndex& deviceIndex,
+        ProcessDeviceIndex& deviceIndex,
         QueryLocalSender localSender,
         QueryPeerSender peerSender,
         void* context);

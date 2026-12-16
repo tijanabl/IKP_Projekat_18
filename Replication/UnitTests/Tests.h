@@ -60,3 +60,10 @@ void TestQueryHandlerDeviceData();
 void TestQueryHandlerMultipartResponse();
 void TestQueryHandlerUnavailableAndTimeout();
 void TestQueryHandlerLargeDeviceList();
+
+void TestProcessDeviceIndex();
+
+void TestReplicationHandlerProcessIsolation();
+
+void TestQueryHandlerProcessIsolation();
+void TestQueryHandlerResponseOrdering();

@@ -127,6 +127,7 @@
     <ClCompile Include="..\Replicator\DeviceIndex.cpp" />
     <ClCompile Include="..\Replicator\HoldbackIndex.cpp" />
     <ClCompile Include="..\Replicator\PendingIndex.cpp" />
+    <ClCompile Include="..\Replicator\ProcessDeviceIndex.cpp" />
     <ClCompile Include="..\Replicator\ProcessRegistry.cpp" />
     <ClCompile Include="..\Replicator\QueryHandler.cpp" />
     <ClCompile Include="..\Replicator\RegistrationHandler.cpp" />
@@ -142,6 +143,7 @@
     <ClCompile Include="LinkedListTests.cpp" />
     <ClCompile Include="MessageFramingTests.cpp" />
     <ClCompile Include="PendingIndexTests.cpp" />
+    <ClCompile Include="ProcessDeviceIndexTests.cpp" />
     <ClCompile Include="ProcessRegistryTests.cpp" />
     <ClCompile Include="ProtocolTests.cpp" />
     <ClCompile Include="QueryHandlerTests.cpp" />

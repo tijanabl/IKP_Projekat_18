@@ -5,6 +5,7 @@
 #include <chrono>
 #include <thread>
 #include <cstring>
+#include <memory>
 
 namespace
 {
@@ -71,7 +72,7 @@ namespace
     {
         ProcessRegistry registry;
         RequestIndex requests;
-        DeviceIndex devices;
+        ProcessDeviceIndex devices;
 
         QueryTestContext context;
 
@@ -142,6 +143,8 @@ namespace
             ? MessageFlags::FINAL_PART
             : MessageFlags::NONE;
 
+        item.message.header.sequenceNumber = 1;
+
         return item;
     }
 
@@ -158,7 +161,8 @@ namespace
 
 void TestQueryHandlerLocalRequest()
 {
-    QueryFixture fixture;
+    auto fixtureStorage = std::make_unique<QueryFixture>();
+    QueryFixture& fixture = *fixtureStorage;
 
     WorkItem request =
         CreateQuery(
@@ -256,7 +260,8 @@ void TestQueryHandlerLocalRequest()
 
 void TestQueryHandlerDeviceNumbers()
 {
-    QueryFixture fixture;
+    auto fixtureStorage = std::make_unique<QueryFixture>();
+    QueryFixture& fixture = *fixtureStorage;
 
     fixture.RegisterProcess();
 
@@ -264,12 +269,12 @@ void TestQueryHandlerDeviceNumbers()
 
     Check(
         fixture.devices.AddData(
-            10, 1, &value, sizeof(value)),
+            1, 10, 1, &value, sizeof(value)),
         "Store first device");
 
     Check(
         fixture.devices.AddData(
-            20, 2, &value, sizeof(value)),
+            1, 20, 2, &value, sizeof(value)),
         "Store second device");
 
     WorkItem request =
@@ -322,7 +327,8 @@ void TestQueryHandlerDeviceNumbers()
 
 void TestQueryHandlerDeviceData()
 {
-    QueryFixture fixture;
+    auto fixtureStorage = std::make_unique<QueryFixture>();
+    QueryFixture& fixture = *fixtureStorage;
 
     fixture.RegisterProcess();
 
@@ -332,11 +338,11 @@ void TestQueryHandlerDeviceData()
 
     Check(
         fixture.devices.AddData(
-            10, 1, &first, sizeof(first)) &&
+            1, 10, 1, &first, sizeof(first)) &&
         fixture.devices.AddData(
-            10, 2, &second, sizeof(second)) &&
+            1, 10, 2, &second, sizeof(second)) &&
         fixture.devices.AddData(
-            10, 3, &third, sizeof(third)),
+            1, 10, 3, &third, sizeof(third)),
         "Store device history for query");
 
     WorkItem request =
@@ -409,7 +415,8 @@ void TestQueryHandlerDeviceData()
 
 void TestQueryHandlerMultipartResponse()
 {
-    QueryFixture fixture;
+    auto fixtureStorage = std::make_unique<QueryFixture>();
+    QueryFixture& fixture = *fixtureStorage;
 
     fixture.RegisterProcess();
 
@@ -475,7 +482,8 @@ void TestQueryHandlerMultipartResponse()
 
 void TestQueryHandlerUnavailableAndTimeout()
 {
-    QueryFixture fixture;
+    auto fixtureStorage = std::make_unique<QueryFixture>();
+    QueryFixture& fixture = *fixtureStorage;
 
     fixture.RegisterProcess();
 
@@ -537,7 +545,8 @@ void TestQueryHandlerUnavailableAndTimeout()
 
 void TestQueryHandlerLargeDeviceList()
 {
-    QueryFixture fixture;
+    auto fixtureStorage = std::make_unique<QueryFixture>();
+    QueryFixture& fixture = *fixtureStorage;
 
     fixture.RegisterProcess();
 
@@ -550,7 +559,7 @@ void TestQueryHandlerLargeDeviceList()
     for (int i = 1; i <= deviceCount; i++)
     {
         if (!fixture.devices.AddData(
-            i, i, &value, sizeof(value)))
+            1, i, i, &value, sizeof(value)))
         {
             inserted = false;
             break;
@@ -612,3 +621,178 @@ void TestQueryHandlerLargeDeviceList()
         expectedId == deviceCount + 1,
         "Return all device IDs without truncation");
 }
+
+
+void TestQueryHandlerProcessIsolation()
+{
+    auto fixtureStorage =
+        std::make_unique<QueryFixture>();
+
+    QueryFixture& fixture = *fixtureStorage;
+
+    fixture.RegisterProcess();
+
+    fixture.registry.RegisterLocal(
+        2,
+        static_cast<SOCKET>(200),
+        1);
+
+    int first = 100;
+    int second = 200;
+
+    Check(
+        fixture.devices.AddData(
+            1, 10, 1, &first, sizeof(first)) &&
+        fixture.devices.AddData(
+            2, 10, 2, &second, sizeof(second)) &&
+        fixture.devices.AddData(
+            2, 20, 3, &second, sizeof(second)),
+        "Store independent process device histories");
+
+    WorkItem request = CreateQuery(
+        MessageType::GET_DEVICE_NUMBERS,
+        MessageSource::PEER);
+
+    Check(
+        fixture.handler.Handle(request),
+        "Query first process device list");
+
+    Check(
+        fixture.context.peerMessages[0]
+        .header.payloadSize == 4 &&
+        DecodeDeviceId(
+            fixture.context.peerMessages[0]
+            .payload) == 10,
+        "Return only devices of requesting process");
+
+    request.message.header.processId = 2;
+
+    Check(
+        fixture.handler.Handle(request),
+        "Query second process device list");
+
+    Check(
+        fixture.context.peerMessages[1]
+        .header.payloadSize == 8,
+        "Return separate second process device list");
+
+    request = CreateQuery(
+        MessageType::GET_DATA,
+        MessageSource::PEER,
+        10);
+
+    Check(
+        fixture.handler.Handle(request),
+        "Query first process device history");
+
+    int value = 0;
+
+    std::memcpy(
+        &value,
+        fixture.context.peerMessages[2].payload,
+        sizeof(value));
+
+    Check(
+        value == 100,
+        "Return only first process device data");
+
+    request.message.header.processId = 2;
+
+    Check(
+        fixture.handler.Handle(request),
+        "Query second process device history");
+
+    std::memcpy(
+        &value,
+        fixture.context.peerMessages[3].payload,
+        sizeof(value));
+
+    Check(
+        value == 200,
+        "Return only second process device data");
+
+    request.message.header.processId = 1;
+    request.message.header.deviceId = 20;
+
+    Check(
+        fixture.handler.Handle(request),
+        "Handle query for another process device");
+
+    Check(
+        fixture.context.peerMessages[4]
+        .header.status ==
+        StatusCode::DEVICE_NOT_FOUND,
+        "Prevent reading another process device");
+}
+
+
+void TestQueryHandlerResponseOrdering()
+{
+    auto fixtureStorage =
+        std::make_unique<QueryFixture>();
+
+    QueryFixture& fixture = *fixtureStorage;
+
+    fixture.RegisterProcess();
+
+    WorkItem request = CreateQuery(
+        MessageType::GET_DATA,
+        MessageSource::LOCAL,
+        10);
+
+    Check(
+        fixture.handler.Handle(request),
+        "Submit ordered query request");
+
+    RequestId id =
+        fixture.context.peerMessages[0]
+        .header.requestId;
+
+    WorkItem response = CreateQueryResponse(
+        MessageType::GET_DATA_RESULT,
+        id,
+        10,
+        false);
+
+    int value = 100;
+
+    Protocol::SetPayload(
+        response.message,
+        &value,
+        sizeof(value));
+
+    response.message.header.sequenceNumber = 2;
+
+    Check(
+        !fixture.handler.Handle(response),
+        "Reject response part before first part");
+
+    Check(
+        fixture.context.localCount == 0,
+        "Do not forward out-of-order response");
+
+    response.message.header.sequenceNumber = 1;
+
+    Check(
+        fixture.handler.Handle(response),
+        "Accept first response part");
+
+    Check(
+        !fixture.handler.Handle(response),
+        "Reject duplicate response part");
+
+    response.message.header.sequenceNumber = 2;
+
+    response.message.header.flags =
+        MessageFlags::FINAL_PART;
+
+    Check(
+        fixture.handler.Handle(response),
+        "Accept final response in correct order");
+
+    Check(
+        fixture.context.localCount == 2 &&
+        fixture.requests.Size() == 0,
+        "Complete correctly ordered query");
+}
+

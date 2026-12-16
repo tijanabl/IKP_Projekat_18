@@ -15,7 +15,7 @@ ReplicationHandler::ReplicationHandler(
     PendingIndex& pendingIndex,
     SeenIndex& seenIndex,
     HoldbackIndex& holdbackIndex,
-    DeviceIndex& deviceIndex,
+    ProcessDeviceIndex& deviceIndex,
     ReplicationLocalSender localSender,
     ReplicationPeerSender peerSender,
     void* context)
@@ -203,27 +203,30 @@ bool ReplicationHandler::HandleSendData(
         : 0);
 }
 
+
 bool ReplicationHandler::StoreData(
     const Message& message)
 {
-    MessageId id = message.header.messageId;
-
-    if (seenIndex.Contains(id))
+    if (seenIndex.Contains(
+        message.header.messageId))
     {
         return true;
     }
 
     if (!deviceIndex.AddData(
+        message.header.processId,
         message.header.deviceId,
-        id,
+        message.header.messageId,
         message.payload,
         message.header.payloadSize))
     {
         return false;
     }
 
-    return seenIndex.MarkSeen(id);
+    return seenIndex.MarkSeen(
+        message.header.messageId);
 }
+
 
 bool ReplicationHandler::DrainHoldback(
     ProcessId processId,

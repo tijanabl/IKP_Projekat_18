@@ -127,6 +127,7 @@
     <ClCompile Include="DeviceIndex.cpp" />
     <ClCompile Include="HoldbackIndex.cpp" />
     <ClCompile Include="PendingIndex.cpp" />
+    <ClCompile Include="ProcessDeviceIndex.cpp" />
     <ClCompile Include="ProcessRegistry.cpp" />
     <ClCompile Include="QueryHandler.cpp" />
     <ClCompile Include="RegistrationHandler.cpp" />
@@ -152,6 +153,7 @@
     <ClInclude Include="DeviceIndex.h" />
     <ClInclude Include="HoldbackIndex.h" />
     <ClInclude Include="PendingIndex.h" />
+    <ClInclude Include="ProcessDeviceIndex.h" />
     <ClInclude Include="ProcessRegistry.h" />
     <ClInclude Include="QueryHandler.h" />
     <ClInclude Include="RegistrationHandler.h" />

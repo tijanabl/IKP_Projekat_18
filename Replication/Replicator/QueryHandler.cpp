@@ -16,7 +16,7 @@ QueryHandler::QueryHandler(
     ReplicatorId replicatorId,
     ProcessRegistry& registry,
     RequestIndex& requestIndex,
-    DeviceIndex& deviceIndex,
+    ProcessDeviceIndex& deviceIndex,
     QueryLocalSender localSender,
     QueryPeerSender peerSender,
     void* context)
@@ -110,6 +110,11 @@ bool QueryHandler::SendPeerError(
     response.header.status = status;
     response.header.flags = MessageFlags::FINAL_PART;
 
+    if (status == StatusCode::SUCCESS)
+    {
+        response.header.sequenceNumber = 1;
+    }
+
     return peerSender(response, context);
 }
 
@@ -153,9 +158,10 @@ bool QueryHandler::HandleLocalRequest(
         : RequestType::GET_DATA;
 
     QueryRoute route = {
-        item.sourceSocket,
-        item.generation,
-        request.header.requestId
+    item.sourceSocket,
+    item.generation,
+    request.header.requestId,
+    1
     };
 
     bool registered = false;
@@ -214,7 +220,8 @@ bool QueryHandler::SendDeviceNumbers(
     const Message& request)
 {
     std::size_t capacity =
-        deviceIndex.GetDeviceCount();
+        deviceIndex.GetDeviceCount(
+            request.header.processId);
 
     int* deviceIds = nullptr;
 
@@ -233,8 +240,19 @@ bool QueryHandler::SendDeviceNumbers(
 
     std::size_t count =
         deviceIndex.GetDeviceNumbers(
+            request.header.processId,
             deviceIds,
             capacity);
+
+    if (count > capacity ||
+        (count > 0 && deviceIds == nullptr))
+    {
+        delete[] deviceIds;
+
+        return SendPeerError(
+            request,
+            StatusCode::INTERNAL_ERROR);
+    }
 
     std::size_t offset = 0;
 
@@ -273,8 +291,19 @@ bool QueryHandler::SendDeviceNumbers(
         unsigned char payload[
             Config::MAX_PAYLOAD_SIZE];
 
+
         for (std::size_t i = 0; i < chunk; i++)
         {
+            if (deviceIds == nullptr ||
+                offset + i >= capacity)
+            {
+                delete[] deviceIds;
+
+                return SendPeerError(
+                    request,
+                    StatusCode::INTERNAL_ERROR);
+            }
+
             std::uint32_t id =
                 static_cast<std::uint32_t>(
                     deviceIds[offset + i]);
@@ -373,6 +402,7 @@ bool QueryHandler::SendDeviceData(
     };
 
     if (!deviceIndex.GetData(
+        request.header.processId,
         request.header.deviceId,
         CollectData,
         &dataContext))
@@ -515,6 +545,12 @@ bool QueryHandler::HandlePeerResponse(
         return false;
     }
 
+    if (header.status == StatusCode::SUCCESS &&
+        header.sequenceNumber != route->nextPart)
+    {
+        return false;
+    }
+
     QueryRoute destination = *route;
 
     ProcessInfo info = {};
@@ -549,6 +585,10 @@ bool QueryHandler::HandlePeerResponse(
     {
         requestIndex.Cancel(header.requestId);
         routes.Remove(header.requestId);
+    }
+    else
+    {
+        route->nextPart++;
     }
 
     return true;

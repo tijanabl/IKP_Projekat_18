@@ -163,6 +163,26 @@ int main()
         << std::endl;
     TestQueryHandlerLargeDeviceList();
 
+    std::cout << "\n=== PROCESS DEVICE INDEX TESTS ==="
+        << std::endl;
+
+    TestProcessDeviceIndex();
+
+    std::cout << "\n=== REPLICATION PROCESS ISOLATION TESTS ==="
+        << std::endl;
+
+    TestReplicationHandlerProcessIsolation();
+
+    std::cout << "\n=== QUERY PROCESS ISOLATION TESTS ==="
+        << std::endl;
+
+    TestQueryHandlerProcessIsolation();
+
+    std::cout << "\n=== QUERY RESPONSE ORDERING TESTS ==="
+        << std::endl;
+
+    TestQueryHandlerResponseOrdering();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;
