@@ -81,3 +81,8 @@ void TestSupervisorInvalidExecutable();
 void TestSupervisorRegisteredProcess();
 void TestSupervisorProcessStartup();
 void TestSupervisorProcessExit();
+
+void TestProcessClientRegistration();
+void TestProcessClientSendData();
+void TestProcessClientDeviceNumbers();
+void TestProcessClientDeviceData();

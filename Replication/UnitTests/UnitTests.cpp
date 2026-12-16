@@ -238,6 +238,26 @@ int main()
 
     TestSupervisorProcessExit();
 
+    std::cout << "\n=== PROCESS CLIENT REGISTRATION TESTS ==="
+        << std::endl;
+
+    TestProcessClientRegistration();
+
+    std::cout << "\n=== PROCESS CLIENT SEND DATA TESTS ==="
+        << std::endl;
+
+    TestProcessClientSendData();
+
+    std::cout << "\n=== PROCESS CLIENT DEVICE NUMBERS TESTS ==="
+        << std::endl;
+
+    TestProcessClientDeviceNumbers();
+
+    std::cout << "\n=== PROCESS CLIENT DEVICE DATA TESTS ==="
+        << std::endl;
+
+    TestProcessClientDeviceData();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

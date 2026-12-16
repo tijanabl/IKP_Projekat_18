@@ -123,6 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Process\ProcessClient.cpp" />
     <ClCompile Include="..\Replicator\DeviceHistory.cpp" />
     <ClCompile Include="..\Replicator\DeviceIndex.cpp" />
     <ClCompile Include="..\Replicator\HoldbackIndex.cpp" />
@@ -149,6 +150,7 @@
     <ClCompile Include="MessageFramingTests.cpp" />
     <ClCompile Include="PeerIOTests.cpp" />
     <ClCompile Include="PendingIndexTests.cpp" />
+    <ClCompile Include="ProcessClientTests.cpp" />
     <ClCompile Include="ProcessDeviceIndexTests.cpp" />
     <ClCompile Include="ProcessRegistryTests.cpp" />
     <ClCompile Include="ProtocolTests.cpp" />
