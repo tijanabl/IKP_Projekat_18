@@ -75,3 +75,9 @@ void TestLocalIOConnectionGeneration();
 void TestPeerIOCommunication();
 void TestPeerIOBidirectionalData();
 void TestPeerIOReconnect();
+
+void TestSupervisorLifecycle();
+void TestSupervisorInvalidExecutable();
+void TestSupervisorRegisteredProcess();
+void TestSupervisorProcessStartup();
+void TestSupervisorProcessExit();

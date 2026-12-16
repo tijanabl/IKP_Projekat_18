@@ -137,6 +137,7 @@
     <ClCompile Include="..\Replicator\ReplicationHandler.cpp" />
     <ClCompile Include="..\Replicator\RequestIndex.cpp" />
     <ClCompile Include="..\Replicator\SeenIndex.cpp" />
+    <ClCompile Include="..\Replicator\Supervisor.cpp" />
     <ClCompile Include="..\Replicator\WorkerPool.cpp" />
     <ClCompile Include="BufferPoolTests.cpp" />
     <ClCompile Include="DeviceHistoryTests.cpp" />
@@ -158,6 +159,7 @@
     <ClCompile Include="RingBufferTests.cpp" />
     <ClCompile Include="SeenIndexTests.cpp" />
     <ClCompile Include="SocketUtilsTests.cpp" />
+    <ClCompile Include="SupervisorTests.cpp" />
     <ClCompile Include="UnitTests.cpp" />
     <ClCompile Include="WorkerPoolTests.cpp" />
   </ItemGroup>

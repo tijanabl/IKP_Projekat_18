@@ -213,6 +213,31 @@ int main()
 
     TestPeerIOReconnect();
 
+    std::cout << "\n=== SUPERVISOR LIFECYCLE TESTS ==="
+        << std::endl;
+
+    TestSupervisorLifecycle();
+
+    std::cout << "\n=== SUPERVISOR INVALID EXECUTABLE TESTS ==="
+        << std::endl;
+
+    TestSupervisorInvalidExecutable();
+
+    std::cout << "\n=== SUPERVISOR REGISTERED PROCESS TESTS ==="
+        << std::endl;
+
+    TestSupervisorRegisteredProcess();
+
+    std::cout << "\n=== SUPERVISOR PROCESS STARTUP TESTS ==="
+        << std::endl;
+
+    TestSupervisorProcessStartup();
+
+    std::cout << "\n=== SUPERVISOR PROCESS EXIT TESTS ==="
+        << std::endl;
+
+    TestSupervisorProcessExit();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

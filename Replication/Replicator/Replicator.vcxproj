@@ -138,6 +138,7 @@
     <ClCompile Include="Replicator.cpp" />
     <ClCompile Include="RequestIndex.cpp" />
     <ClCompile Include="SeenIndex.cpp" />
+    <ClCompile Include="Supervisor.cpp" />
     <ClCompile Include="WorkerPool.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +167,7 @@
     <ClInclude Include="ReplicationHandler.h" />
     <ClInclude Include="RequestIndex.h" />
     <ClInclude Include="SeenIndex.h" />
+    <ClInclude Include="Supervisor.h" />
     <ClInclude Include="WorkerPool.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
