@@ -71,3 +71,7 @@ void TestQueryHandlerResponseOrdering();
 void TestLocalIOCommunication();
 void TestLocalIOMultipleConnections();
 void TestLocalIOConnectionGeneration();
+
+void TestPeerIOCommunication();
+void TestPeerIOBidirectionalData();
+void TestPeerIOReconnect();

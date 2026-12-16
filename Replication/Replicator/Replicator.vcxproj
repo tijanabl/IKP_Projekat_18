@@ -128,6 +128,7 @@
     <ClCompile Include="HoldbackIndex.cpp" />
     <ClCompile Include="LocalConnection.cpp" />
     <ClCompile Include="LocalIO.cpp" />
+    <ClCompile Include="PeerIO.cpp" />
     <ClCompile Include="PendingIndex.cpp" />
     <ClCompile Include="ProcessDeviceIndex.cpp" />
     <ClCompile Include="ProcessRegistry.cpp" />
@@ -156,6 +157,7 @@
     <ClInclude Include="HoldbackIndex.h" />
     <ClInclude Include="LocalConnection.h" />
     <ClInclude Include="LocalIO.h" />
+    <ClInclude Include="PeerIO.h" />
     <ClInclude Include="PendingIndex.h" />
     <ClInclude Include="ProcessDeviceIndex.h" />
     <ClInclude Include="ProcessRegistry.h" />

@@ -198,6 +198,21 @@ int main()
 
     TestLocalIOConnectionGeneration();
 
+    std::cout << "\n=== PEER IO COMMUNICATION TESTS ==="
+        << std::endl;
+
+    TestPeerIOCommunication();
+
+    std::cout << "\n=== PEER IO BIDIRECTIONAL DATA TESTS ==="
+        << std::endl;
+
+    TestPeerIOBidirectionalData();
+
+    std::cout << "\n=== PEER IO RECONNECTION TESTS ==="
+        << std::endl;
+
+    TestPeerIOReconnect();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

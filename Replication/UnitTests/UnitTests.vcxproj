@@ -128,6 +128,7 @@
     <ClCompile Include="..\Replicator\HoldbackIndex.cpp" />
     <ClCompile Include="..\Replicator\LocalConnection.cpp" />
     <ClCompile Include="..\Replicator\LocalIO.cpp" />
+    <ClCompile Include="..\Replicator\PeerIO.cpp" />
     <ClCompile Include="..\Replicator\PendingIndex.cpp" />
     <ClCompile Include="..\Replicator\ProcessDeviceIndex.cpp" />
     <ClCompile Include="..\Replicator\ProcessRegistry.cpp" />
@@ -145,6 +146,7 @@
     <ClCompile Include="LinkedListTests.cpp" />
     <ClCompile Include="LocalIOTests.cpp" />
     <ClCompile Include="MessageFramingTests.cpp" />
+    <ClCompile Include="PeerIOTests.cpp" />
     <ClCompile Include="PendingIndexTests.cpp" />
     <ClCompile Include="ProcessDeviceIndexTests.cpp" />
     <ClCompile Include="ProcessRegistryTests.cpp" />
