@@ -136,6 +136,7 @@
     <ClCompile Include="RegistrationHandler.cpp" />
     <ClCompile Include="ReplicationHandler.cpp" />
     <ClCompile Include="Replicator.cpp" />
+    <ClCompile Include="ReplicatorService.cpp" />
     <ClCompile Include="RequestIndex.cpp" />
     <ClCompile Include="SeenIndex.cpp" />
     <ClCompile Include="Supervisor.cpp" />
@@ -165,6 +166,7 @@
     <ClInclude Include="QueryHandler.h" />
     <ClInclude Include="RegistrationHandler.h" />
     <ClInclude Include="ReplicationHandler.h" />
+    <ClInclude Include="ReplicatorService.h" />
     <ClInclude Include="RequestIndex.h" />
     <ClInclude Include="SeenIndex.h" />
     <ClInclude Include="Supervisor.h" />
