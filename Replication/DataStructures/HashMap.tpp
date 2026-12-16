@@ -51,16 +51,16 @@ bool HashMap<K, V>::Insert(const K& key, const V& value)
         current = current->next;
     }
 
-    Node* newNode = new (std::nothrow) Node{
-        key,
-        value,
-        buckets[index]
-    };
+    Node* newNode = new (std::nothrow) Node;
 
     if (newNode == nullptr)
     {
         return false;
     }
+
+    newNode->key = key;
+    newNode->value = value;
+    newNode->next = buckets[index];
 
     buckets[index] = newNode;
     count++;

@@ -41,14 +41,15 @@ bool LinkedList<T>::PushFront(const T& value)
 template <typename T>
 bool LinkedList<T>::PushBack(const T& value)
 {
-    Node* newNode = new (std::nothrow) Node{
-        value, nullptr
-    };
+    Node* newNode = new (std::nothrow) Node;
 
     if (newNode == nullptr)
     {
         return false;
     }
+
+    newNode->value = value;
+    newNode->next = nullptr;
 
     if (tail == nullptr)
     {
