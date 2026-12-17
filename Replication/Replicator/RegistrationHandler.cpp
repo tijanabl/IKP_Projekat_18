@@ -13,11 +13,13 @@ RegistrationHandler::RegistrationHandler(
     RegistrationLocalSender localSender,
     RegistrationPeerSender peerSender,
     RegistrationProcessStarter processStarter,
-    void* context)
+    void* context,
+    RegistrationLocalRegistrar localRegistrar)
     : registry(registry),
     localSender(localSender),
     peerSender(peerSender),
     processStarter(processStarter),
+    localRegistrar(localRegistrar),
     context(context),
     startingProcesses(1024, HashProcessId)
 {
@@ -91,10 +93,15 @@ bool RegistrationHandler::HandleRegister(
             StatusCode::INVALID_REQUEST);
     }
 
-    if (!registry.RegisterLocal(
-        id,
-        item.sourceSocket,
-        item.generation))
+    bool registered =
+        localRegistrar != nullptr
+        ? localRegistrar(item, context)
+        : registry.RegisterLocal(
+            id,
+            item.sourceSocket,
+            item.generation);
+
+    if (!registered)
     {
         ProcessInfo info = {};
 

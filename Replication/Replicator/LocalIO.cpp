@@ -365,6 +365,47 @@ void LocalIO::ClearConnections()
     connections.Clear();
 }
 
+bool LocalIO::RegisterCurrentConnection(
+    const WorkItem& item)
+{
+    std::lock_guard<std::mutex> lock(mutex);
+
+    if (!running.load() ||
+        item.source != MessageSource::LOCAL ||
+        item.message.header.type !=
+        MessageType::REGISTER_PROCESS ||
+        item.generation == 0 ||
+        item.message.header.payloadSize != 0)
+    {
+        return false;
+    }
+
+    LocalConnection** entry =
+        connections.Find(item.sourceSocket);
+
+    if (entry == nullptr || *entry == nullptr)
+    {
+        return false;
+    }
+
+    LocalConnection* connection = *entry;
+
+    ProcessId processId =
+        item.message.header.processId;
+
+    if (processId <= 0 ||
+        connection->GetGeneration() != item.generation ||
+        connection->GetProcessId() != processId)
+    {
+        return false;
+    }
+
+    return registry.RegisterLocal(
+        processId,
+        item.sourceSocket,
+        item.generation);
+}
+
 bool LocalIO::QueueResponse(
     SOCKET socket,
     ConnectionGeneration generation,

@@ -19,6 +19,10 @@ using RegistrationProcessStarter = bool (*)(
     ProcessId processId,
     void* context);
 
+using RegistrationLocalRegistrar = bool (*)(
+    const WorkItem& item,
+    void* context);
+
 class RegistrationHandler
 {
 private:
@@ -27,6 +31,7 @@ private:
     RegistrationLocalSender localSender;
     RegistrationPeerSender peerSender;
     RegistrationProcessStarter processStarter;
+    RegistrationLocalRegistrar localRegistrar;
 
     void* context;
 
@@ -60,7 +65,8 @@ public:
         RegistrationLocalSender localSender,
         RegistrationPeerSender peerSender,
         RegistrationProcessStarter processStarter,
-        void* context);
+        void* context,
+        RegistrationLocalRegistrar localRegistrar = nullptr);
 
     // Handles local and peer registration messages.
     bool Handle(const WorkItem& item);

@@ -64,6 +64,10 @@ private:
         const Message& message,
         void* context);
 
+    static bool RegisterLocalProcess(
+        const WorkItem& item,
+        void* context);
+
     static bool StartLocalProcess(
         ProcessId processId,
         void* context);

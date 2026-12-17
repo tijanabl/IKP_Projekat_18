@@ -76,6 +76,10 @@ public:
     // Returns the number of active connections.
     std::size_t GetConnectionCount() const;
 
+    // Registers a process only if its connection is still active.
+    bool RegisterCurrentConnection(
+        const WorkItem& item);
+
     // Queues a response for a specific connection.
     bool QueueResponse(
         SOCKET socket,

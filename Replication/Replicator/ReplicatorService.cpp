@@ -17,7 +17,8 @@ ReplicatorService::ReplicatorService(
         SendLocal,
         SendPeer,
         StartLocalProcess,
-        this),
+        this,
+        RegisterLocalProcess),
     replicationHandler(
         replicatorId,
         registry,
@@ -184,6 +185,23 @@ bool ReplicatorService::SendPeer(
     }
 
     return service->peerIO.QueueMessage(message);
+}
+
+bool ReplicatorService::RegisterLocalProcess(
+    const WorkItem& item,
+    void* context)
+{
+    auto* service =
+        static_cast<ReplicatorService*>(context);
+
+    if (service == nullptr ||
+        !service->running.load())
+    {
+        return false;
+    }
+
+    return service->localIO
+        .RegisterCurrentConnection(item);
 }
 
 bool ReplicatorService::StartLocalProcess(
