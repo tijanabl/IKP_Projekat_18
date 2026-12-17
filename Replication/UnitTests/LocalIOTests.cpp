@@ -18,6 +18,10 @@ namespace
 
         std::atomic<int> receivedCount{ 0 };
         std::atomic<bool> responseQueued{ false };
+        std::atomic<bool> delayRegistration{ false };
+        std::atomic<bool> registrationEntered{ false };
+        std::atomic<bool> releaseRegistration{ false };
+        std::atomic<bool> registrationSucceeded{ false };
     };
 
     template <typename Predicate>
@@ -55,11 +59,24 @@ namespace
         if (item.message.header.type ==
             MessageType::REGISTER_PROCESS)
         {
+            if (context->delayRegistration.load())
+            {
+                context->registrationEntered.store(true);
+
+                if (!WaitUntil([&]()
+                    {
+                        return context->releaseRegistration.load();
+                    }))
+                {
+                    return;
+                }
+            }
+
             bool registered =
-                context->registry->RegisterLocal(
-                    item.message.header.processId,
-                    item.sourceSocket,
-                    item.generation);
+                context->localIO
+                ->RegisterCurrentConnection(item);
+
+            context->registrationSucceeded.store(registered);
 
             Protocol::InitializeMessage(
                 response,
@@ -552,6 +569,98 @@ void TestLocalIOConnectionGeneration()
             ReceiveTestMessage(second, received) &&
             received.header.requestId == 10,
             "Deliver response to reconnected process");
+
+        SocketUtils::CloseSocket(second);
+    }
+
+    SocketUtils::Cleanup();
+}
+
+void TestLocalIOStaleRegistration()
+{
+    Check(
+        SocketUtils::Initialize(),
+        "Initialize sockets for stale registration test");
+
+    {
+        auto fixture =
+            std::make_unique<LocalIOFixture>();
+
+        fixture->context.delayRegistration.store(true);
+
+        Check(
+            fixture->Start(),
+            "Start service for stale registration test");
+
+        SOCKET client = ConnectTestClient();
+
+        Check(
+            client != INVALID_SOCKET,
+            "Connect client before delayed registration");
+
+        auto request =
+            std::make_unique<Message>();
+
+        *request = CreateLocalMessage(
+            MessageType::REGISTER_PROCESS,
+            5,
+            1);
+
+        Check(
+            SendTestMessage(client, *request),
+            "Send delayed registration request");
+
+        Check(
+            WaitUntil([&]()
+                {
+                    return fixture->context
+                        .registrationEntered.load();
+                }),
+            "Worker received registration request");
+
+        SocketUtils::CloseSocket(client);
+
+        Check(
+            WaitUntil([&]()
+                {
+                    return fixture->localIO
+                        .GetConnectionCount() == 0;
+                }),
+            "Remove connection before registration");
+
+        fixture->context.releaseRegistration.store(true);
+
+        Check(
+            WaitUntil([&]()
+                {
+                    return fixture->context
+                        .receivedCount.load() == 1;
+                }),
+            "Finish processing delayed registration");
+
+        Check(
+            !fixture->context.registrationSucceeded.load(),
+            "Reject registration from closed connection");
+
+        Check(
+            !fixture->registry.IsLocalRegistered(5),
+            "Do not register disconnected process");
+
+        fixture->context.delayRegistration.store(false);
+
+        SOCKET second = ConnectTestClient();
+
+        Check(
+            second != INVALID_SOCKET,
+            "Connect replacement process");
+
+        Check(
+            RegisterTestClient(second, 5),
+            "Allow registration on new connection");
+
+        Check(
+            fixture->registry.IsLocalRegistered(5),
+            "Register process on current connection");
 
         SocketUtils::CloseSocket(second);
     }

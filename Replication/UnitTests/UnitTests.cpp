@@ -264,6 +264,24 @@ int main()
 
     TestPendingIndexValidatedAckConcurrency();
 
+    std::cout
+        << "\n=== ACKNOWLEDGMENT QUEUE OVERFLOW TESTS ==="
+        << std::endl;
+
+    TestPeerAcknowledgmentQueueOverflow();
+
+    std::cout
+        << "\n=== STALE LOCAL REGISTRATION TESTS ==="
+        << std::endl;
+
+    TestLocalIOStaleRegistration();
+
+    std::cout
+        << "\n=== OVERFLOW QUEUE TESTS ==="
+        << std::endl;
+
+    TestOverflowQueue();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

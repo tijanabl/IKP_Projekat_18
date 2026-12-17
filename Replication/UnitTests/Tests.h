@@ -88,3 +88,9 @@ void TestProcessClientDeviceNumbers();
 void TestProcessClientDeviceData();
 
 void TestPendingIndexValidatedAckConcurrency();
+
+void TestPeerAcknowledgmentQueueOverflow();
+
+void TestLocalIOStaleRegistration();
+
+void TestOverflowQueue();

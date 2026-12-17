@@ -508,3 +508,145 @@ void TestPeerIOReconnect()
 
     SocketUtils::Cleanup();
 }
+
+void TestPeerAcknowledgmentQueueOverflow()
+{
+    PeerAcknowledgmentQueue queue(2);
+
+    MessageHeader header = {};
+
+    header.type = MessageType::DATA_ACK;
+
+    header.processId = 1;
+
+    for (MessageId id = 1; id <= 100; ++id)
+    {
+        header.messageId = id;
+
+        header.sequenceNumber = id;
+
+        Check(
+            queue.TryPush(header),
+            "Store acknowledgment without losing data");
+    }
+
+    Check(
+        queue.TryPop(header) &&
+        header.messageId == 1,
+        "Retrieve first acknowledgment");
+
+    header.messageId = 101;
+
+    header.sequenceNumber = 101;
+
+    Check(
+        queue.TryPush(header),
+        "Accept new acknowledgment during overflow");
+
+    for (MessageId id = 2; id <= 101; ++id)
+    {
+        Check(
+            queue.TryPop(header) &&
+            header.messageId == id &&
+            header.sequenceNumber == id,
+            "Preserve acknowledgment FIFO ordering");
+    }
+
+    Check(
+        !queue.TryPop(header),
+        "Acknowledgment queue empty after processing");
+
+    for (MessageId id = 1; id <= 5; ++id)
+    {
+        header.messageId = id;
+
+        Check(
+            queue.TryPush(header),
+            "Prepare acknowledgment queue cleanup");
+    }
+
+    queue.Clear();
+
+    Check(
+        !queue.TryPop(header),
+        "Clear primary and overflow acknowledgment queues");
+}
+
+void TestOverflowQueue()
+{
+    OverflowQueue<int> queue(2, 3);
+
+    Check(
+        queue.IsEmpty(),
+        "Overflow queue initially empty");
+
+    for (int i = 1; i <= 5; ++i)
+    {
+        Check(
+            queue.TryPush(i),
+            "Store element in overflow queue");
+    }
+
+    Check(
+        queue.Size() == 5,
+        "Correct combined queue size");
+
+    Check(
+        !queue.TryPush(6),
+        "Reject element beyond queue capacity");
+
+    int value = 0;
+
+    Check(
+        queue.TryPop(value) && value == 1,
+        "Retrieve first queued element");
+
+    Check(
+        queue.TryPop(value) && value == 2,
+        "Retrieve second queued element");
+
+    Check(
+        queue.TryPop(value) && value == 3,
+        "Retrieve first overflow element");
+
+    Check(
+        queue.TryPush(6),
+        "Accept element after freeing capacity");
+
+    for (int i = 4; i <= 6; ++i)
+    {
+        Check(
+            queue.TryPop(value) && value == i,
+            "Preserve FIFO ordering after overflow");
+    }
+
+    Check(
+        queue.IsEmpty(),
+        "Overflow queue empty after processing");
+
+    Check(
+        !queue.TryPop(value),
+        "Reject removal from empty queue");
+
+    for (int i = 1; i <= 5; ++i)
+    {
+        Check(
+            queue.TryPush(i),
+            "Prepare overflow queue cleanup");
+    }
+
+    queue.Clear();
+
+    Check(
+        queue.Size() == 0 &&
+        queue.IsEmpty(),
+        "Clear primary and overflow storage");
+
+    Check(
+        queue.TryPush(100),
+        "Reuse queue after cleanup");
+
+    Check(
+        queue.TryPop(value) && value == 100,
+        "Retrieve element after queue reuse");
+}
