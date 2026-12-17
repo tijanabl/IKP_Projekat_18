@@ -615,8 +615,29 @@ bool PeerIO::FlushOutgoing()
 
 void PeerIO::Run()
 {
+    auto pauseUntil = std::chrono::steady_clock::time_point{};
+
     while (running.load())
     {
+        int duration = pauseDurationMs.exchange(0);
+
+        if (duration > 0)
+        {
+            Disconnect();
+
+            pauseUntil =
+                std::chrono::steady_clock::now() +
+                std::chrono::milliseconds(duration);
+        }
+
+        if (std::chrono::steady_clock::now() < pauseUntil)
+        {
+            std::this_thread::sleep_for(
+                std::chrono::milliseconds(1));
+
+            continue;
+        }
+
         if (reconnectRequested.exchange(false))
         {
             Disconnect();
@@ -649,4 +670,18 @@ void PeerIO::Run()
     }
 
     Disconnect();
+}
+
+bool PeerIO::PauseConnectionFor(int durationMs)
+{
+    if (!running.load() ||
+        replicatorId != ReplicatorId::SECOND ||
+        durationMs <= 0)
+    {
+        return false;
+    }
+
+    pauseDurationMs.store(durationMs);
+
+    return true;
 }

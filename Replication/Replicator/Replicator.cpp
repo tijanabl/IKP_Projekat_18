@@ -89,6 +89,7 @@ namespace
             << "\nAvailable commands:\n"
             << "S - Show replicator status\n"
             << "R - Reconnect to peer\n"
+            << "T - Interrupt peer connection for 10 seconds (R2)\n"
             << "Q - Stop replicator\n"
             << std::endl;
     }
@@ -183,6 +184,23 @@ namespace
                     std::cout
                         << "Peer reconnect requested."
                         << std::endl;
+                    break;
+
+                case 't':
+                case 'T':
+                    if (service->PausePeerFor(10000))
+                    {
+                        std::cout
+                            << "Peer interruption requested for 10 seconds."
+                            << std::endl;
+                    }
+                    else
+                    {
+                        std::cout
+                            << "This command is available on replicator 2."
+                            << std::endl;
+                    }
+
                     break;
 
                 case 'q':

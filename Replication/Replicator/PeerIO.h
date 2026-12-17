@@ -55,6 +55,7 @@ private:
     std::atomic<bool> running;
     std::atomic<bool> connected;
     std::atomic<bool> reconnectRequested;
+    std::atomic<int> pauseDurationMs{ 0 };
 
     std::atomic<ConnectionGeneration> generation;
 
@@ -128,4 +129,7 @@ public:
 
     // Requests a connection reset.
     void RequestReconnect();
+
+    // Temporarily interrupts the peer connection.
+    bool PauseConnectionFor(int durationMs);
 };

@@ -454,3 +454,14 @@ void ReplicatorService::RequestPeerReconnect()
         peerIO.RequestReconnect();
     }
 }
+
+bool ReplicatorService::PausePeerFor(
+    int durationMs)
+{
+    if (!running.load())
+    {
+        return false;
+    }
+
+    return peerIO.PauseConnectionFor(durationMs);
+}

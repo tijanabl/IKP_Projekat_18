@@ -130,4 +130,7 @@ public:
 
     // Requests reconnection to the remote replicator.
     void RequestPeerReconnect();
+
+    // Temporarily interrupts communication with the peer.
+    bool PausePeerFor(int durationMs);
 };
