@@ -412,31 +412,28 @@ bool ReplicationHandler::HandleAcknowledgment(
 
     if (header.processId <= 0 ||
         header.messageId == 0 ||
+        header.sequenceNumber == 0 ||
         header.payloadSize != 0 ||
-        header.status != StatusCode::SUCCESS)
+        header.status != StatusCode::SUCCESS ||
+        header.flags != MessageFlags::NONE)
     {
         return false;
     }
 
     std::lock_guard<std::mutex> lock(mutex);
 
-    if (item.generation != peerGeneration.load() ||
-        item.generation == 0)
+    if (item.generation == 0 ||
+        item.generation != peerGeneration.load())
     {
         return false;
     }
 
-    if (!pendingIndex.BelongsToProcess(
+    return pendingIndex.AcknowledgeValidated(
         header.messageId,
-        header.processId))
-    {
-        return false;
-    }
-
-    return pendingIndex.Acknowledge(
-        header.messageId);
+        header.processId,
+        header.sequenceNumber,
+        item.generation);
 }
-
 bool ReplicationHandler::Handle(
     const WorkItem& item)
 {

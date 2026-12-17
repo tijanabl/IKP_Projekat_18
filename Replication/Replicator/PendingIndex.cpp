@@ -2,6 +2,7 @@
 
 #include <cstring>
 #include <new>
+#include "../Common/Protocol.h"
 
 PendingIndex::PendingIndex(size_t capacity)
     : messages(capacity, HashMessageId)
@@ -196,6 +197,61 @@ bool PendingIndex::Acknowledge(
     delete[] message->data;
 
     messages.Remove(messageId);
+    messageIds.Remove(messageId);
+
+    return true;
+}
+
+bool PendingIndex::AcknowledgeValidated(
+    std::uint64_t messageId,
+    int processId,
+    std::uint64_t sequenceNumber,
+    std::uint64_t generation)
+{
+    if (messageId == 0 ||
+        processId <= 0 ||
+        sequenceNumber == 0 ||
+        generation == 0)
+    {
+        return false;
+    }
+
+    std::lock_guard<std::mutex> lock(mutex);
+
+    PendingMessage* message =
+        messages.Find(messageId);
+
+    if (message == nullptr ||
+        message->data == nullptr ||
+        message->processId != processId ||
+        message->generation != generation ||
+        message->state != PendingState::WAIT_ACK)
+    {
+        return false;
+    }
+
+    MessageHeader originalHeader = {};
+
+    if (!Protocol::DeserializeHeader(
+        message->data,
+        message->dataSize,
+        originalHeader))
+    {
+        return false;
+    }
+
+    if (originalHeader.type != MessageType::DATA ||
+        originalHeader.messageId != messageId ||
+        originalHeader.processId != processId ||
+        originalHeader.sequenceNumber != sequenceNumber)
+    {
+        return false;
+    }
+
+    delete[] message->data;
+
+    messages.Remove(messageId);
+
     messageIds.Remove(messageId);
 
     return true;

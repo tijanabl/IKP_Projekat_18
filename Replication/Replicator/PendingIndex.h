@@ -81,6 +81,13 @@ public:
     // Removes an acknowledged message.
     bool Acknowledge(std::uint64_t messageId);
 
+    // Validates acknowledgment metadata before removing a message.
+    bool AcknowledgeValidated(
+        std::uint64_t messageId,
+        int processId,
+        std::uint64_t sequenceNumber,
+        std::uint64_t generation);
+
     // Prepares older pending messages for retransmission.
     size_t PrepareForReconnect(
         std::uint64_t newGeneration);

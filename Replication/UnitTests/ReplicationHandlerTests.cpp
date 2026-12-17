@@ -125,7 +125,8 @@ namespace
     WorkItem CreateAcknowledgment(
         ProcessId processId,
         MessageId messageId,
-        ConnectionGeneration generation)
+        ConnectionGeneration generation,
+        SequenceNumber sequenceNumber = 1)
     {
         WorkItem item = {};
 
@@ -134,9 +135,14 @@ namespace
             MessageType::DATA_ACK);
 
         item.message.header.processId = processId;
+
         item.message.header.messageId = messageId;
 
+        item.message.header.sequenceNumber =
+            sequenceNumber;
+
         item.source = MessageSource::PEER;
+
         item.generation = generation;
 
         return item;
@@ -240,8 +246,8 @@ void TestReplicationHandlerSendData()
         fixture.handler.OnPeerConnected(1) == 2,
         "Prepare pending messages after reconnect");
 
-    unsigned char bytes[
-        Config::MAX_MESSAGE_SIZE];
+    auto bytes = std::make_unique<unsigned char[]>(
+        Config::MAX_MESSAGE_SIZE);
 
     std::size_t dataSize = 0;
     int processId = 0;
@@ -250,25 +256,25 @@ void TestReplicationHandlerSendData()
         fixture.pending.TryStartSending(
             firstId,
             1,
-            bytes,
-            sizeof(bytes),
+            bytes.get(),
+            Config::MAX_MESSAGE_SIZE,
             dataSize,
             processId),
         "Retrieve first pending replication frame");
 
-    Message decoded = {};
+    auto decoded = std::make_unique<Message>();
 
     Check(
         Protocol::DeserializeMessage(
-            bytes,
+            bytes.get(),
             dataSize,
-            decoded),
+            *decoded),
         "Decode pending replication frame");
 
     Check(
-        decoded.header.type == MessageType::DATA &&
-        decoded.header.sequenceNumber == 1 &&
-        decoded.header.messageId == firstId &&
+        decoded->header.type == MessageType::DATA &&
+        decoded->header.sequenceNumber == 1 &&
+        decoded->header.messageId == firstId &&
         processId == 1,
         "Preserve outgoing replication metadata");
 
@@ -280,18 +286,18 @@ void TestReplicationHandlerSendData()
         fixture.pending.TryStartSending(
             secondId,
             1,
-            bytes,
-            sizeof(bytes),
+            bytes.get(),
+            Config::MAX_MESSAGE_SIZE,
             dataSize,
             processId),
         "Retrieve second pending replication frame");
 
     Check(
         Protocol::DeserializeMessage(
-            bytes,
+            bytes.get(),
             dataSize,
-            decoded) &&
-        decoded.header.sequenceNumber == 2,
+            *decoded) &&
+        decoded->header.sequenceNumber == 2,
         "Assign increasing sequence numbers");
 
     Check(
@@ -305,6 +311,23 @@ void TestReplicationHandlerSendData()
         !fixture.handler.Handle(wrongAck) &&
         fixture.pending.Size() == 2,
         "Reject acknowledgment for wrong process");
+
+    wrongAck = CreateAcknowledgment(
+        1, firstId, 1, 999);
+
+    Check(
+        !fixture.handler.Handle(wrongAck),
+        "Reject acknowledgment with incorrect sequence");
+
+    Check(
+        fixture.pending.Contains(firstId),
+        "Preserve message after incorrect acknowledgment");
+
+    wrongAck.message.header.sequenceNumber = 0;
+
+    Check(
+        !fixture.handler.Handle(wrongAck),
+        "Reject acknowledgment without sequence number");
 
     WorkItem acknowledgment =
         CreateAcknowledgment(1, firstId, 1);
@@ -333,7 +356,7 @@ void TestReplicationHandlerSendData()
         "Preserve pending data in new generation");
 
     acknowledgment =
-        CreateAcknowledgment(1, secondId, 1);
+        CreateAcknowledgment(1, secondId, 1, 2);
 
     Check(
         !fixture.handler.Handle(acknowledgment),
@@ -346,6 +369,47 @@ void TestReplicationHandlerSendData()
     Check(
         fixture.handler.OnPeerConnected(2) == 0,
         "Do not reschedule the same generation");
+
+    acknowledgment =
+        CreateAcknowledgment(1, secondId, 2, 2);
+
+    Check(
+        !fixture.handler.Handle(acknowledgment),
+        "Reject acknowledgment for queued message");
+
+    Check(
+        fixture.pending.Contains(secondId),
+        "Preserve message that has not been sent");
+
+    Check(
+        fixture.pending.TryStartSending(
+            secondId,
+            2,
+            bytes.get(),
+            Config::MAX_MESSAGE_SIZE,
+            dataSize,
+            processId),
+        "Prepare message for retransmission");
+
+    Check(
+        !fixture.handler.Handle(acknowledgment),
+        "Reject acknowledgment while sending");
+
+    Check(
+        fixture.pending.MarkSent(secondId, 2),
+        "Mark retransmitted message as sent");
+
+    Check(
+        fixture.handler.Handle(acknowledgment),
+        "Accept valid acknowledgment after retransmission");
+
+    Check(
+        fixture.pending.Size() == 0,
+        "Remove all successfully acknowledged messages");
+
+    Check(
+        !fixture.handler.Handle(acknowledgment),
+        "Reject repeated acknowledgment");
 }
 
 void TestReplicationHandlerReceiveData()
