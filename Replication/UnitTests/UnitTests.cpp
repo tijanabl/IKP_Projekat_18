@@ -258,6 +258,12 @@ int main()
 
     TestProcessClientDeviceData();
 
+    std::cout
+        << "\n=== VALIDATED ACK CONCURRENCY TESTS ==="
+        << std::endl;
+
+    TestPendingIndexValidatedAckConcurrency();
+
     std::cout << "\nAll tests passed!" << std::endl;
 
     return 0;

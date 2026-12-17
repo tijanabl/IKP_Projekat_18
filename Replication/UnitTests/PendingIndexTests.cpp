@@ -1,10 +1,12 @@
 #include "TestUtils.h"
 #include "Tests.h"
 #include "../Replicator/PendingIndex.h"
+#include "../Common/Protocol.h"
 
 #include <cstring>
 #include <thread>
 #include <atomic>
+#include <memory>
 
 void TestPendingIndex()
 {
@@ -185,4 +187,184 @@ void TestPendingIndexConcurrency()
 
     Check(index.Size() == 0,
         "Concurrent message removed");
+}
+
+void TestPendingIndexValidatedAckConcurrency()
+{
+    auto indexStorage =
+        std::make_unique<PendingIndex>();
+
+    PendingIndex& index = *indexStorage;
+
+    constexpr int threadCount = 4;
+
+    constexpr int messagesPerThread = 250;
+
+    constexpr int totalMessages =
+        threadCount * messagesPerThread;
+
+    std::atomic<int> inserted(0);
+
+    std::atomic<int> acknowledged(0);
+
+    std::atomic<int> failures(0);
+
+    std::thread producers[threadCount];
+
+    for (int t = 0; t < threadCount; ++t)
+    {
+        producers[t] = std::thread(
+            [&, t]()
+            {
+                auto message =
+                    std::make_unique<Message>();
+
+                auto bytes =
+                    std::make_unique<unsigned char[]>(
+                        Config::MAX_MESSAGE_SIZE);
+
+                for (int i = 0;
+                    i < messagesPerThread;
+                    ++i)
+                {
+                    MessageId messageId =
+                        t * messagesPerThread + i + 1;
+
+                    Protocol::InitializeMessage(
+                        *message,
+                        MessageType::DATA);
+
+                    message->header.messageId =
+                        messageId;
+
+                    message->header.processId =
+                        t + 1;
+
+                    message->header.deviceId = 10;
+
+                    message->header.sequenceNumber =
+                        i + 1;
+
+                    int value = i;
+
+                    if (!Protocol::SetPayload(
+                        *message,
+                        &value,
+                        sizeof(value)))
+                    {
+                        failures.fetch_add(1);
+
+                        continue;
+                    }
+
+                    std::size_t dataSize = 0;
+
+                    if (!Protocol::SerializeMessage(
+                        *message,
+                        bytes.get(),
+                        Config::MAX_MESSAGE_SIZE,
+                        dataSize))
+                    {
+                        failures.fetch_add(1);
+
+                        continue;
+                    }
+
+                    if (!index.Add(
+                        messageId,
+                        t + 1,
+                        bytes.get(),
+                        dataSize,
+                        1))
+                    {
+                        failures.fetch_add(1);
+
+                        continue;
+                    }
+
+                    inserted.fetch_add(1);
+
+                    int processId = 0;
+
+                    if (!index.TryStartSending(
+                        messageId,
+                        1,
+                        bytes.get(),
+                        Config::MAX_MESSAGE_SIZE,
+                        dataSize,
+                        processId))
+                    {
+                        failures.fetch_add(1);
+
+                        continue;
+                    }
+
+                    if (!index.MarkSent(messageId, 1))
+                    {
+                        failures.fetch_add(1);
+                    }
+                }
+            });
+    }
+
+    for (int t = 0; t < threadCount; ++t)
+    {
+        producers[t].join();
+    }
+
+    Check(
+        failures.load() == 0,
+        "Concurrent insertion and sending without failures");
+
+    Check(
+        inserted.load() == totalMessages,
+        "Insert all messages from concurrent producers");
+
+    Check(
+        index.Size() == totalMessages,
+        "Preserve all concurrently inserted messages");
+
+    std::thread consumers[threadCount];
+
+    for (int t = 0; t < threadCount; ++t)
+    {
+        consumers[t] = std::thread(
+            [&]()
+            {
+                for (int p = 0;
+                    p < threadCount;
+                    ++p)
+                {
+                    for (int i = 0;
+                        i < messagesPerThread;
+                        ++i)
+                    {
+                        MessageId messageId =
+                            p * messagesPerThread + i + 1;
+
+                        if (index.AcknowledgeValidated(
+                            messageId,
+                            p + 1,
+                            i + 1,
+                            1))
+                        {
+                            acknowledged.fetch_add(1);
+                        }
+                    }
+                }
+            });
+    }
+
+    for (int t = 0; t < threadCount; ++t)
+    {
+        consumers[t].join();
+    }
+
+    Check(
+        acknowledged.load() == totalMessages,
+        "Acknowledge every message exactly once");
+
+    Check(
+        index.Size() == 0,
+        "Pending index empty after concurrent acknowledgments");
 }

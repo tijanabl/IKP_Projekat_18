@@ -86,3 +86,5 @@ void TestProcessClientRegistration();
 void TestProcessClientSendData();
 void TestProcessClientDeviceNumbers();
 void TestProcessClientDeviceData();
+
+void TestPendingIndexValidatedAckConcurrency();
