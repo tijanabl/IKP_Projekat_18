@@ -43,6 +43,27 @@ void TestSeenIndex()
     Check(index.Size() == 3,
         "Correct SeenIndex size");
 
+    Check(index.UnmarkSeen(105),
+        "Remove message after failed storage");
+
+    Check(!index.Contains(105),
+        "Removed message is no longer marked");
+
+    Check(index.Size() == 2,
+        "Correct size after removing message");
+
+    Check(!index.UnmarkSeen(105),
+        "Reject removing unknown message");
+
+    Check(index.Contains(121),
+        "Preserve other message identifiers");
+
+    Check(index.MarkSeen(105),
+        "Allow message to be processed again");
+
+    Check(index.Size() == 3,
+        "Correct size after marking message again");
+
     index.Clear();
 
     Check(index.Size() == 0,

@@ -65,6 +65,21 @@ public:
         size_t& dataSize,
         std::uint64_t& messageId);
 
+    // Copies a buffered message without removing it.
+    bool Peek(
+        int processId,
+        std::uint64_t sequenceNumber,
+        void* destination,
+        size_t destinationCapacity,
+        size_t& dataSize,
+        std::uint64_t& messageId) const;
+
+    // Removes a buffered message after successful processing.
+    bool Remove(
+        int processId,
+        std::uint64_t sequenceNumber,
+        std::uint64_t messageId);
+
     // Returns the number of buffered messages.
     size_t Size() const;
 

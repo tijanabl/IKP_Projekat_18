@@ -207,24 +207,32 @@ bool ReplicationHandler::HandleSendData(
 bool ReplicationHandler::StoreData(
     const Message& message)
 {
-    if (seenIndex.Contains(
-        message.header.messageId))
+    MessageId messageId =
+        message.header.messageId;
+
+    if (seenIndex.Contains(messageId))
     {
         return true;
+    }
+
+    if (!seenIndex.MarkSeen(messageId))
+    {
+        return false;
     }
 
     if (!deviceIndex.AddData(
         message.header.processId,
         message.header.deviceId,
-        message.header.messageId,
+        messageId,
         message.payload,
         message.header.payloadSize))
     {
+        seenIndex.UnmarkSeen(messageId);
+
         return false;
     }
 
-    return seenIndex.MarkSeen(
-        message.header.messageId);
+    return true;
 }
 
 
@@ -239,9 +247,10 @@ bool ReplicationHandler::DrainHoldback(
             Config::MAX_MESSAGE_SIZE];
 
         std::size_t dataSize = 0;
+
         MessageId messageId = 0;
 
-        if (!holdbackIndex.Take(
+        if (!holdbackIndex.Peek(
             processId,
             expected,
             bytes,
@@ -262,15 +271,24 @@ bool ReplicationHandler::DrainHoldback(
             return false;
         }
 
+        if (message.header.processId != processId ||
+            message.header.sequenceNumber != expected ||
+            message.header.messageId != messageId ||
+            message.header.type != MessageType::DATA)
+        {
+            return false;
+        }
+
         if (!StoreData(message))
         {
-            holdbackIndex.Add(
-                processId,
-                expected,
-                messageId,
-                bytes,
-                dataSize);
+            return false;
+        }
 
+        if (!holdbackIndex.Remove(
+            processId,
+            expected,
+            messageId))
+        {
             return false;
         }
 
@@ -361,6 +379,15 @@ bool ReplicationHandler::HandleData(
             messageId,
             bytes,
             written);
+    }
+
+    if (holdbackIndex.Contains(
+        processId,
+        sequence))
+    {
+        return DrainHoldback(
+            processId,
+            *expected);
     }
 
     if (!StoreData(message))

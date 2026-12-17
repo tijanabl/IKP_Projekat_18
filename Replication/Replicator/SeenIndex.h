@@ -23,6 +23,9 @@ public:
     // Records a message as processed.
     bool MarkSeen(std::uint64_t messageId);
 
+    // Removes a message ID when data storage fails.
+    bool UnmarkSeen(std::uint64_t messageId);
+
     // Returns the number of recorded messages.
     size_t Size() const;
 

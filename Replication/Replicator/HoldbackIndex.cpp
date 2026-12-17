@@ -135,6 +135,74 @@ bool HoldbackIndex::Take(
     return true;
 }
 
+bool HoldbackIndex::Peek(
+    int processId,
+    std::uint64_t sequenceNumber,
+    void* destination,
+    size_t destinationCapacity,
+    size_t& dataSize,
+    std::uint64_t& messageId) const
+{
+    std::lock_guard<std::mutex> lock(mutex);
+
+    HoldbackKey key = {
+        processId,
+        sequenceNumber
+    };
+
+    const HoldbackMessage* message =
+        messages.Find(key);
+
+    if (message == nullptr ||
+        message->data == nullptr ||
+        destination == nullptr ||
+        destinationCapacity < message->dataSize)
+    {
+        return false;
+    }
+
+    std::memcpy(
+        destination,
+        message->data,
+        message->dataSize);
+
+    dataSize = message->dataSize;
+
+    messageId = message->messageId;
+
+    return true;
+}
+
+bool HoldbackIndex::Remove(
+    int processId,
+    std::uint64_t sequenceNumber,
+    std::uint64_t messageId)
+{
+    std::lock_guard<std::mutex> lock(mutex);
+
+    HoldbackKey key = {
+        processId,
+        sequenceNumber
+    };
+
+    HoldbackMessage* message =
+        messages.Find(key);
+
+    if (message == nullptr ||
+        message->messageId != messageId)
+    {
+        return false;
+    }
+
+    delete[] message->data;
+
+    messages.Remove(key);
+
+    keys.Remove(key);
+
+    return true;
+}
+
 size_t HoldbackIndex::Size() const
 {
     std::lock_guard<std::mutex> lock(mutex);

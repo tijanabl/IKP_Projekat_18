@@ -28,6 +28,14 @@ bool SeenIndex::MarkSeen(
     return seenMessages.Insert(messageId, true);
 }
 
+bool SeenIndex::UnmarkSeen(
+    std::uint64_t messageId)
+{
+    std::lock_guard<std::mutex> lock(mutex);
+
+    return seenMessages.Remove(messageId);
+}
+
 size_t SeenIndex::Size() const
 {
     std::lock_guard<std::mutex> lock(mutex);

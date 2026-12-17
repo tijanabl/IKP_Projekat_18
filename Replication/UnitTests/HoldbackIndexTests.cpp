@@ -59,6 +59,49 @@ void TestHoldbackIndex()
     Check(index.Contains(1, 3),
         "Message preserved after failed take");
 
+    Check(index.Peek(
+        1, 3, &buffer, sizeof(buffer),
+        dataSize, messageId),
+        "Peek buffered message");
+
+    Check(buffer == 300 &&
+        messageId == 103 &&
+        dataSize == sizeof(int),
+        "Peek returns correct message data");
+
+    Check(index.Contains(1, 3),
+        "Peek preserves buffered message");
+
+    Check(index.Size() == 3,
+        "Peek does not change index size");
+
+    Check(!index.Peek(
+        1, 3, &buffer, 1,
+        dataSize, messageId),
+        "Reject insufficient peek buffer");
+
+    Check(!index.Remove(1, 3, 999),
+        "Reject removal with incorrect message ID");
+
+    Check(index.Contains(1, 3),
+        "Preserve message after failed removal");
+
+    Check(index.Add(
+        3, 7, 307, &data, sizeof(data)),
+        "Add message for removal test");
+
+    Check(index.Remove(3, 7, 307),
+        "Remove successfully processed message");
+
+    Check(!index.Contains(3, 7),
+        "Processed message no longer buffered");
+
+    Check(!index.Remove(3, 7, 307),
+        "Reject repeated message removal");
+
+    Check(index.Size() == 3,
+        "Correct size after explicit removal");
+
     Check(index.Take(
         1, 3, &buffer, sizeof(buffer),
         dataSize, messageId),
