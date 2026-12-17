@@ -182,7 +182,7 @@ bool PeerIO::QueueMessage(
     if (message.header.type ==
         MessageType::DATA_ACK)
     {
-        if (!acknowledgments.TryPush(message))
+        if (!acknowledgments.TryPush(message.header))
         {
             RequestReconnect();
 
@@ -556,8 +556,12 @@ bool PeerIO::PrepareOutgoing()
 
     Message message = {};
 
-    if (acknowledgments.TryPop(message))
+    MessageHeader acknowledgment = {};
+
+    if (acknowledgments.TryPop(acknowledgment))
     {
+        message.header = acknowledgment;
+
         return sendFrame.Prepare(message);
     }
 

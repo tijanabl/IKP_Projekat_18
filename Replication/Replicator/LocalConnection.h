@@ -3,6 +3,7 @@
 #include "../Networking/MessageFraming.h"
 #include "../Common/Types.h"
 #include "../DataStructures/RingBuffer.h"
+#include "../DataStructures/OverflowQueue.h"
 
 #include <cstddef>
 
@@ -18,7 +19,7 @@ private:
     ReceiveFrame receiveFrame;
     SendFrame sendFrame;
 
-    RingBuffer<Message> outgoing;
+    OverflowQueue<Message> outgoing;
 
 public:
     // Creates a local process connection.

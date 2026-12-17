@@ -22,6 +22,7 @@
     <ClInclude Include="BufferPool.h" />
     <ClInclude Include="HashMap.h" />
     <ClInclude Include="LinkedList.h" />
+    <ClInclude Include="OverflowQueue.h" />
     <ClInclude Include="RingBuffer.h" />
   </ItemGroup>
   <ItemGroup>

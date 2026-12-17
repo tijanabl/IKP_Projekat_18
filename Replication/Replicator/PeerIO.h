@@ -12,14 +12,22 @@
 #include "../Common/Config.h"
 #include "../Common/Types.h"
 
+#include "../DataStructures/LinkedList.h"
+
+#include "../DataStructures/OverflowQueue.h"
+
 #include <atomic>
 #include <thread>
 #include <chrono>
+#include <mutex>
 
 using PeerConnectionHandler = void(*)(
     bool connected,
     ConnectionGeneration generation,
     void* context);
+
+using PeerAcknowledgmentQueue =
+OverflowQueue<MessageHeader>;
 
 class PeerIO
 {
@@ -39,8 +47,8 @@ private:
     ReceiveFrame receiveFrame;
     SendFrame sendFrame;
 
-    RingBuffer<Message> outgoing;
-    RingBuffer<Message> acknowledgments;
+    OverflowQueue<Message> outgoing;
+    PeerAcknowledgmentQueue acknowledgments;
 
     std::thread ioThread;
 
