@@ -1,0 +1,131 @@
+
+====================================
+ THROUGHPUT STRESS TEST
+====================================
+Process pairs: 10
+Clients: 20
+Messages per client: 500
+Total messages: 10000
+[PASSED] All stress clients registered
+[PASSED] Peer connection established
+
+Sending messages...
+Accepted: 0/10000 | Pending: 0 | Completed clients: 0/20
+Accepted: 227/10000 | Pending: 210 | Completed clients: 0/20
+Accepted: 612/10000 | Pending: 566 | Completed clients: 0/20
+Accepted: 1013/10000 | Pending: 946 | Completed clients: 0/20
+Accepted: 1417/10000 | Pending: 1326 | Completed clients: 0/20
+Accepted: 1819/10000 | Pending: 1699 | Completed clients: 0/20
+Accepted: 2213/10000 | Pending: 2053 | Completed clients: 0/20
+Accepted: 2609/10000 | Pending: 2428 | Completed clients: 0/20
+Accepted: 3008/10000 | Pending: 2795 | Completed clients: 0/20
+Accepted: 3415/10000 | Pending: 3175 | Completed clients: 0/20
+Accepted: 3811/10000 | Pending: 3546 | Completed clients: 0/20
+Accepted: 4222/10000 | Pending: 3908 | Completed clients: 0/20
+Accepted: 4620/10000 | Pending: 4292 | Completed clients: 0/20
+Accepted: 5007/10000 | Pending: 4640 | Completed clients: 0/20
+Accepted: 5412/10000 | Pending: 5015 | Completed clients: 0/20
+Accepted: 5805/10000 | Pending: 5375 | Completed clients: 0/20
+Accepted: 6205/10000 | Pending: 5747 | Completed clients: 0/20
+Accepted: 6599/10000 | Pending: 6127 | Completed clients: 0/20
+Accepted: 6991/10000 | Pending: 6486 | Completed clients: 0/20
+Accepted: 7389/10000 | Pending: 6851 | Completed clients: 0/20
+Accepted: 7790/10000 | Pending: 7221 | Completed clients: 0/20
+Accepted: 8194/10000 | Pending: 7586 | Completed clients: 0/20
+Accepted: 8605/10000 | Pending: 7980 | Completed clients: 0/20
+Accepted: 9005/10000 | Pending: 8351 | Completed clients: 0/20
+Accepted: 9407/10000 | Pending: 8712 | Completed clients: 4/20
+Accepted: 9640/10000 | Pending: 8915 | Completed clients: 11/20
+Accepted: 9800/10000 | Pending: 9034 | Completed clients: 12/20
+Accepted: 9921/10000 | Pending: 9128 | Completed clients: 16/20
+Accepted: 9982/10000 | Pending: 9159 | Completed clients: 18/20
+[PASSED] All messages accepted
+Waiting for remaining acknowledgments...
+Remaining pending messages: 9161
+Remaining pending messages: 9012
+Remaining pending messages: 8866
+Remaining pending messages: 8715
+Remaining pending messages: 8568
+Remaining pending messages: 8422
+Remaining pending messages: 8264
+Remaining pending messages: 8118
+Remaining pending messages: 7968
+Remaining pending messages: 7815
+Remaining pending messages: 7678
+Remaining pending messages: 7518
+Remaining pending messages: 7370
+Remaining pending messages: 7226
+Remaining pending messages: 7076
+Remaining pending messages: 6924
+Remaining pending messages: 6776
+Remaining pending messages: 6630
+Remaining pending messages: 6476
+Remaining pending messages: 6330
+Remaining pending messages: 6180
+Remaining pending messages: 6028
+Remaining pending messages: 5886
+Remaining pending messages: 5728
+Remaining pending messages: 5584
+Remaining pending messages: 5434
+Remaining pending messages: 5276
+Remaining pending messages: 5140
+Remaining pending messages: 4988
+Remaining pending messages: 4843
+Remaining pending messages: 4697
+Remaining pending messages: 4546
+Remaining pending messages: 4404
+Remaining pending messages: 4260
+Remaining pending messages: 4112
+Remaining pending messages: 3954
+Remaining pending messages: 3810
+Remaining pending messages: 3660
+Remaining pending messages: 3258
+Remaining pending messages: 2732
+Remaining pending messages: 2208
+Remaining pending messages: 1664
+Remaining pending messages: 1136
+Remaining pending messages: 610
+Remaining pending messages: 78
+[PASSED] All messages acknowledged
+
+Verifying replicated data...
+[PASSED] Client 1/20 verified
+[PASSED] Client 2/20 verified
+[PASSED] Client 3/20 verified
+[PASSED] Client 4/20 verified
+[PASSED] Client 5/20 verified
+[PASSED] Client 6/20 verified
+[PASSED] Client 7/20 verified
+[PASSED] Client 8/20 verified
+[PASSED] Client 9/20 verified
+[PASSED] Client 10/20 verified
+[PASSED] Client 11/20 verified
+[PASSED] Client 12/20 verified
+[PASSED] Client 13/20 verified
+[PASSED] Client 14/20 verified
+[PASSED] Client 15/20 verified
+[PASSED] Client 16/20 verified
+[PASSED] Client 17/20 verified
+[PASSED] Client 18/20 verified
+[PASSED] Client 19/20 verified
+[PASSED] Client 20/20 verified
+
+====================================
+ THROUGHPUT STRESS TEST RESULTS
+====================================
+Process pairs: 10
+Clients: 20
+Expected messages: 10000
+Accepted messages: 10000
+Verified messages: 10000
+Peak pending messages (sampled): 9163
+Remaining pending messages: 0
+Delivery time (seconds): 249.80
+Throughput (messages/sec): 40.03
+Lost messages: 0
+Duplicate messages: 0
+Data ordering: CORRECT
+Data integrity: CORRECT
+====================================
+ THROUGHPUT STRESS TEST PASSED
+====================================

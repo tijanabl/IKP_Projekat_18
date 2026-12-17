@@ -1,0 +1,13 @@
+
+Property                         Average Minimum Maximum
+--------                         ------- ------- -------
+CPU_Percent            0.171944444444444       0    0.94
+WorkingSet_MB           54.4223148148147   52.07   54.71
+PrivateMemory_MB        50.4772222222221    48.2   50.73
+ThreadCount             18.9537037037037      16      29
+ContextSwitches_PerSec  550.472222222222     343    1480
+TCP_Sent_PerSec                   225.75       0    1089
+TCP_Received_PerSec     227.240740740741       0    1089
+
+
+

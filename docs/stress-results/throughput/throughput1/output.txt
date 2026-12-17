@@ -1,0 +1,331 @@
+
+====================================
+ THROUGHPUT STRESS TEST
+====================================
+Process pairs: 1
+Clients: 2
+Messages per client: 5000
+Total messages: 10000
+[PASSED] All stress clients registered
+[PASSED] Peer connection established
+
+Sending messages...
+Accepted: 0/10000 | Pending: 0 | Completed clients: 0/2
+Accepted: 34/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 68/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 103/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 137/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 172/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 207/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 242/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 274/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 309/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 344/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 378/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 413/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 448/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 484/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 521/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 555/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 593/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 627/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 662/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 697/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 731/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 765/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 799/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 834/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 867/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 901/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 935/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 970/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1004/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1040/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1076/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 1109/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1143/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1178/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1212/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1247/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1282/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1316/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1350/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1385/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 1419/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1452/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1488/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 1522/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1557/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1590/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1626/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1660/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1694/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1729/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 1764/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1798/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1831/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 1866/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 1901/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 1935/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 1969/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2003/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2037/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2072/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2107/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2141/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2175/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2209/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2245/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2279/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2313/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2347/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2382/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2417/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2452/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2486/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 2521/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2557/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2591/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2624/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2658/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2691/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 2726/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 2761/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2795/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2830/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 2864/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2899/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 2933/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 2967/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3001/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3036/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3071/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3105/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3137/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 3170/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 3204/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3240/10000 | Pending: 5 | Completed clients: 0/2
+Accepted: 3275/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3310/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3346/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3379/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3414/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3449/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3483/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3517/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3552/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3587/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3622/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 3658/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3692/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3726/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3760/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3793/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 3828/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3862/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 3894/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3929/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3964/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 3997/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4031/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4067/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4102/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4136/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4171/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4205/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4238/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4272/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4307/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4343/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4376/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4411/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4446/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4480/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4514/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4547/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4583/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4619/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4653/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4688/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4720/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4755/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4790/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4822/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4856/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4890/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 4926/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 4959/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 4993/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5029/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 5063/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5096/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5132/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5168/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5201/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5237/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5271/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5306/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 5340/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5375/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5409/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5443/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5478/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5513/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5549/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5583/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5616/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5651/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 5685/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5719/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5754/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 5788/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5823/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5859/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5892/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5927/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 5962/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 5995/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 6030/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6063/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6097/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 6133/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6167/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6202/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6237/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6270/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6305/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6338/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 6372/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6406/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6441/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6476/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6510/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6545/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 6579/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 6613/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 6648/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6683/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6719/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6753/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6789/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6823/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6856/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6890/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6923/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 6959/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 6994/10000 | Pending: 5 | Completed clients: 0/2
+Accepted: 7030/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 7064/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 7098/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7133/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7169/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 7203/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 7238/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7271/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7305/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 7341/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 7376/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7411/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 7445/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7480/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7516/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7550/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 7587/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7621/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7656/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7692/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7726/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 7759/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7793/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7828/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7862/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7897/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 7931/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 7966/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8002/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8037/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8072/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8104/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8138/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8173/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8208/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8242/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8275/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 8308/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8342/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8376/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 8411/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8445/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8480/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8514/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 8547/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8581/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8615/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8651/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8686/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8721/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8754/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 8789/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8822/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8856/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8892/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 8926/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 8961/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 8996/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9030/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9065/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9099/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9132/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9166/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9200/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9234/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9268/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9301/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9337/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9370/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9404/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9438/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9472/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9507/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9541/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9576/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9610/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9644/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9679/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9715/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9750/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9783/10000 | Pending: 2 | Completed clients: 0/2
+Accepted: 9817/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9852/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9885/10000 | Pending: 3 | Completed clients: 0/2
+Accepted: 9920/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9955/10000 | Pending: 4 | Completed clients: 0/2
+Accepted: 9977/10000 | Pending: 2 | Completed clients: 1/2
+Accepted: 9995/10000 | Pending: 1 | Completed clients: 1/2
+[PASSED] All messages accepted
+Waiting for remaining acknowledgments...
+[PASSED] All messages acknowledged
+
+Verifying replicated data...
+[PASSED] Client 1/2 verified
+[PASSED] Client 2/2 verified
+
+====================================
+ THROUGHPUT STRESS TEST RESULTS
+====================================
+Process pairs: 1
+Clients: 2
+Expected messages: 10000
+Accepted messages: 10000
+Verified messages: 10000
+Peak pending messages (sampled): 6
+Remaining pending messages: 0
+Delivery time (seconds): 293.63
+Throughput (messages/sec): 34.06
+Lost messages: 0
+Duplicate messages: 0
+Data ordering: CORRECT
+Data integrity: CORRECT
+====================================
+ THROUGHPUT STRESS TEST PASSED
+====================================

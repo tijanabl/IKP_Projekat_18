@@ -1,0 +1,143 @@
+
+====================================
+ THROUGHPUT STRESS TEST
+====================================
+Process pairs: 5
+Clients: 10
+Messages per client: 1000
+Total messages: 10000
+[PASSED] All stress clients registered
+[PASSED] Peer connection established
+
+Sending messages...
+Accepted: 0/10000 | Pending: 0 | Completed clients: 0/10
+Accepted: 161/10000 | Pending: 135 | Completed clients: 0/10
+Accepted: 350/10000 | Pending: 300 | Completed clients: 0/10
+Accepted: 545/10000 | Pending: 474 | Completed clients: 0/10
+Accepted: 730/10000 | Pending: 624 | Completed clients: 0/10
+Accepted: 916/10000 | Pending: 782 | Completed clients: 0/10
+Accepted: 1110/10000 | Pending: 940 | Completed clients: 0/10
+Accepted: 1298/10000 | Pending: 1107 | Completed clients: 0/10
+Accepted: 1488/10000 | Pending: 1263 | Completed clients: 0/10
+Accepted: 1686/10000 | Pending: 1433 | Completed clients: 0/10
+Accepted: 1872/10000 | Pending: 1583 | Completed clients: 0/10
+Accepted: 2076/10000 | Pending: 1748 | Completed clients: 0/10
+Accepted: 2263/10000 | Pending: 1913 | Completed clients: 0/10
+Accepted: 2463/10000 | Pending: 2080 | Completed clients: 0/10
+Accepted: 2657/10000 | Pending: 2249 | Completed clients: 0/10
+Accepted: 2846/10000 | Pending: 2407 | Completed clients: 0/10
+Accepted: 3044/10000 | Pending: 2574 | Completed clients: 0/10
+Accepted: 3233/10000 | Pending: 2739 | Completed clients: 0/10
+Accepted: 3431/10000 | Pending: 2899 | Completed clients: 0/10
+Accepted: 3620/10000 | Pending: 3059 | Completed clients: 0/10
+Accepted: 3814/10000 | Pending: 3218 | Completed clients: 0/10
+Accepted: 4010/10000 | Pending: 3385 | Completed clients: 0/10
+Accepted: 4204/10000 | Pending: 3551 | Completed clients: 0/10
+Accepted: 4396/10000 | Pending: 3716 | Completed clients: 0/10
+Accepted: 4592/10000 | Pending: 3875 | Completed clients: 0/10
+Accepted: 4779/10000 | Pending: 4034 | Completed clients: 0/10
+Accepted: 4965/10000 | Pending: 4185 | Completed clients: 0/10
+Accepted: 5144/10000 | Pending: 4343 | Completed clients: 0/10
+Accepted: 5339/10000 | Pending: 4502 | Completed clients: 0/10
+Accepted: 5531/10000 | Pending: 4664 | Completed clients: 0/10
+Accepted: 5712/10000 | Pending: 4816 | Completed clients: 0/10
+Accepted: 5907/10000 | Pending: 4975 | Completed clients: 0/10
+Accepted: 6082/10000 | Pending: 5132 | Completed clients: 0/10
+Accepted: 6262/10000 | Pending: 5281 | Completed clients: 0/10
+Accepted: 6462/10000 | Pending: 5439 | Completed clients: 0/10
+Accepted: 6642/10000 | Pending: 5594 | Completed clients: 0/10
+Accepted: 6834/10000 | Pending: 5754 | Completed clients: 0/10
+Accepted: 7025/10000 | Pending: 5921 | Completed clients: 0/10
+Accepted: 7218/10000 | Pending: 6084 | Completed clients: 0/10
+Accepted: 7410/10000 | Pending: 6241 | Completed clients: 0/10
+Accepted: 7591/10000 | Pending: 6393 | Completed clients: 0/10
+Accepted: 7782/10000 | Pending: 6553 | Completed clients: 0/10
+Accepted: 7974/10000 | Pending: 6715 | Completed clients: 0/10
+Accepted: 8155/10000 | Pending: 6867 | Completed clients: 0/10
+Accepted: 8348/10000 | Pending: 7030 | Completed clients: 0/10
+Accepted: 8535/10000 | Pending: 7187 | Completed clients: 0/10
+Accepted: 8732/10000 | Pending: 7345 | Completed clients: 0/10
+Accepted: 8920/10000 | Pending: 7515 | Completed clients: 0/10
+Accepted: 9111/10000 | Pending: 7677 | Completed clients: 0/10
+Accepted: 9290/10000 | Pending: 7816 | Completed clients: 2/10
+Accepted: 9441/10000 | Pending: 7933 | Completed clients: 2/10
+Accepted: 9578/10000 | Pending: 8042 | Completed clients: 3/10
+Accepted: 9691/10000 | Pending: 8125 | Completed clients: 5/10
+Accepted: 9781/10000 | Pending: 8184 | Completed clients: 6/10
+Accepted: 9852/10000 | Pending: 8230 | Completed clients: 6/10
+Accepted: 9907/10000 | Pending: 8250 | Completed clients: 8/10
+Accepted: 9944/10000 | Pending: 8257 | Completed clients: 8/10
+Accepted: 9979/10000 | Pending: 8267 | Completed clients: 9/10
+Accepted: 9996/10000 | Pending: 8247 | Completed clients: 9/10
+[PASSED] All messages accepted
+Waiting for remaining acknowledgments...
+Remaining pending messages: 8243
+Remaining pending messages: 8095
+Remaining pending messages: 7943
+Remaining pending messages: 7797
+Remaining pending messages: 7643
+Remaining pending messages: 7493
+Remaining pending messages: 7343
+Remaining pending messages: 7192
+Remaining pending messages: 7040
+Remaining pending messages: 6891
+Remaining pending messages: 6741
+Remaining pending messages: 6591
+Remaining pending messages: 6441
+Remaining pending messages: 6287
+Remaining pending messages: 6135
+Remaining pending messages: 5987
+Remaining pending messages: 5835
+Remaining pending messages: 5688
+Remaining pending messages: 5534
+Remaining pending messages: 5386
+Remaining pending messages: 5235
+Remaining pending messages: 5081
+Remaining pending messages: 4933
+Remaining pending messages: 4782
+Remaining pending messages: 4634
+Remaining pending messages: 4484
+Remaining pending messages: 4329
+Remaining pending messages: 4180
+Remaining pending messages: 4027
+Remaining pending messages: 3873
+Remaining pending messages: 3724
+Remaining pending messages: 3175
+Remaining pending messages: 2597
+Remaining pending messages: 2020
+Remaining pending messages: 1434
+Remaining pending messages: 848
+Remaining pending messages: 262
+[PASSED] All messages acknowledged
+
+Verifying replicated data...
+[PASSED] Client 1/10 verified
+[PASSED] Client 2/10 verified
+[PASSED] Client 3/10 verified
+[PASSED] Client 4/10 verified
+[PASSED] Client 5/10 verified
+[PASSED] Client 6/10 verified
+[PASSED] Client 7/10 verified
+[PASSED] Client 8/10 verified
+[PASSED] Client 9/10 verified
+[PASSED] Client 10/10 verified
+
+====================================
+ THROUGHPUT STRESS TEST RESULTS
+====================================
+Process pairs: 5
+Clients: 10
+Expected messages: 10000
+Accepted messages: 10000
+Verified messages: 10000
+Peak pending messages (sampled): 8269
+Remaining pending messages: 0
+Delivery time (seconds): 241.25
+Throughput (messages/sec): 41.45
+Lost messages: 0
+Duplicate messages: 0
+Data ordering: CORRECT
+Data integrity: CORRECT
+====================================
+ THROUGHPUT STRESS TEST PASSED
+====================================
