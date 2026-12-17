@@ -1,0 +1,64 @@
+// 
+// UMDH: Logtime 2026-12-17 23:08 - Machine=DESKTOP-UC228SB - PID=25236
+// 
+
+// Debug privilege has been enabled.
+// OS version 10.0 
+// 
+// Preparing to dump heap allocations.
+// Only allocations for which the heap manager collected a stack are dumped. Allocations whithout stack are ignored.
+// The stack trace for an allocation is dumped as a list of addresses. They will be resolved to function names at compare time.
+// 
+// Connecting to process 25236 ...
+// Process 25236 opened handle=304.
+// 
+// Loaded modules and symbol info: 
+//    Base Size ModuleName*ModuleTimeStamp*PdbName*PdbId*PdbAge
+//        7FF6885B0000    3C000 C:\Users\Splash\IKP-PROJEKAT\IKP_Projekat_18\Replication\x64\Debug\Process.exe*6b2432d9*C:\Users\Splash\IKP-PROJEKAT\IKP_Projekat_18\Replication\x64\Debug\Process.pdb*b3a855210fb8437d940734c091fa8105*1
+//        7FFAE4CD0000   26C000 C:\WINDOWS\SYSTEM32\ntdll.dll*363d4cb0**00000000000000000000000000000000*0
+//        7FFAE3340000    CB000 C:\WINDOWS\System32\KERNEL32.DLL*99b7ffed*kernel32.pdb*0bf637b6dece13039ecf6dbb56047e07*1
+//        7FFAE2230000   407000 C:\WINDOWS\System32\KERNELBASE.dll*eaf98532*kernelbase.pdb*651a15f1512aa7247b3e8dbbb8e04140*1
+//        7FFAE3710000    80000 C:\WINDOWS\System32\WS2_32.dll*af026eb9*ws2_32.pdb*7153df0e612ada0335268a1a19c6159e*1
+//        7FFA81F50000    DA000 C:\WINDOWS\SYSTEM32\MSVCP140D.dll*8a043c6d*D:\a\_work\1\s\binaries\amd64ret\bin\amd64\\msvcp140d.amd64.pdb*0250c7040c9b391c83b872297dee4b13*1
+//        7FFAE1E50000   14C000 C:\WINDOWS\System32\ucrtbase.dll*c516c2e3*ucrtbase.pdb*a362be76b27bdc741d84737754dadcc0*1
+//        7FFAE4B70000   118000 C:\WINDOWS\System32\RPCRT4.dll*278b5e99*rpcrt4.pdb*2dcf82848030e57c7bc78cbf327dbfd0*1
+//        7FFADA990000     F000 C:\WINDOWS\SYSTEM32\VCRUNTIME140_1D.dll*8b07863b*D:\a\_work\1\s\binaries\amd64ret\bin\amd64\\vcruntime140_1d.amd64.pdb*aeaa0a600b8efde99896ea41fae98b89*1
+//        7FFADA6F0000    30000 C:\WINDOWS\SYSTEM32\VCRUNTIME140D.dll*6c5abf01*D:\a\_work\1\s\binaries\amd64ret\bin\amd64\\vcruntime140d.amd64.pdb*d8f6613fa50945c596a1687911be7ed0*1
+//        7FF9CCF20000   204000 C:\WINDOWS\SYSTEM32\ucrtbased.dll*d90e398d*ucrtbased.pdb*c7645f8ee8705f2af75b382254d8e5d6*2
+//        7FFAE1050000    6B000 C:\WINDOWS\system32\mswsock.dll*a1c940af*mswsock.pdb*854f428f2f0194bea5998440385c2936*1
+// 
+// Loaded modules: 
+//    Base Size Module
+//        7FF6885B0000    3C000 C:\Users\Splash\IKP-PROJEKAT\IKP_Projekat_18\Replication\x64\Debug\Process.exe
+//        7FFAE4CD0000   26C000 C:\WINDOWS\SYSTEM32\ntdll.dll
+//        7FFAE3340000    CB000 C:\WINDOWS\System32\KERNEL32.DLL
+//        7FFAE2230000   407000 C:\WINDOWS\System32\KERNELBASE.dll
+//        7FFAE3710000    80000 C:\WINDOWS\System32\WS2_32.dll
+//        7FFA81F50000    DA000 C:\WINDOWS\SYSTEM32\MSVCP140D.dll
+//        7FFAE1E50000   14C000 C:\WINDOWS\System32\ucrtbase.dll
+//        7FFAE4B70000   118000 C:\WINDOWS\System32\RPCRT4.dll
+//        7FFADA990000     F000 C:\WINDOWS\SYSTEM32\VCRUNTIME140_1D.dll
+//        7FFADA6F0000    30000 C:\WINDOWS\SYSTEM32\VCRUNTIME140D.dll
+//        7FF9CCF20000   204000 C:\WINDOWS\SYSTEM32\ucrtbased.dll
+//        7FFAE1050000    6B000 C:\WINDOWS\system32\mswsock.dll
+// 
+// Process modules enumerated.
+// Debug library initialized ...
+7FFAE4CD0000-7FFAE4F3BFFF DBGHELP: ntdll - public symbols  
+        C:\Symbols\ntdll.pdb\803C635F6BE3456C1FF07A4D2E3DF26E1\ntdll.pdb
+
+*- - - - - - - - - - Start of data for heap @ 1A0A2000000 - - - - - - - - - -
+
+REQUESTED bytes + OVERHEAD at ADDRESS by BackTraceID
+     STACK if not already dumped.
+
+*- - - - - - - - - - Heap 1A0A2000000 Hogs - - - - - - - - - -
+
+
+*- - - - - - - - - - End of data for heap @ 1A0A2000000 - - - - - - - - - -
+
+Warning: 
+Warning: UMDH didn't find any allocations that have stacks collected.
+Warning: Traces could not be callected because the Stack Trace Database is full.
+Warning: Increase the size of the Stack Trace Database using GFLAGS.
+Warning: 
