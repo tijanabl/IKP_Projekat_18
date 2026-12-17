@@ -1,0 +1,352 @@
+
+====================================
+ RECONNECT STRESS TEST
+====================================
+Process pairs: 1
+Total messages: 10000
+Requested interruption: 10 seconds
+
+[PASSED] Both stress clients registered
+
+PHASE 1: Sending before interruption
+Accepted: 0/10000 | Pending: 0 | Peer: CONNECTED
+Accepted: 32/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 64/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 96/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 130/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 162/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 194/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 228/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 260/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 292/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 325/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 357/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 391/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 424/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 456/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 490/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 522/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 554/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 587/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 620/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 654/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 686/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 718/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 752/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 785/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 817/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 850/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 882/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 916/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 950/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 982/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1015/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1048/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1080/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1113/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1145/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1179/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1211/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1243/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 1275/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1309/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1341/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1374/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1406/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1439/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1472/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1504/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1537/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1570/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1602/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1636/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1668/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1702/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1734/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1767/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 1799/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 1833/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1865/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1897/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 1930/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 1963/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 1995/10000 | Pending: 4 | Peer: CONNECTED
+
+PHASE 2: Interrupting peer connection
+[PASSED] Peer connection interrupted
+Accepted: 2000/10000 | Pending: 1 | Peer: DISCONNECTED
+Accepted: 2032/10000 | Pending: 33 | Peer: DISCONNECTED
+Accepted: 2064/10000 | Pending: 65 | Peer: DISCONNECTED
+Accepted: 2096/10000 | Pending: 99 | Peer: DISCONNECTED
+Accepted: 2129/10000 | Pending: 131 | Peer: DISCONNECTED
+Accepted: 2162/10000 | Pending: 163 | Peer: DISCONNECTED
+Accepted: 2194/10000 | Pending: 196 | Peer: DISCONNECTED
+Accepted: 2227/10000 | Pending: 229 | Peer: DISCONNECTED
+Accepted: 2260/10000 | Pending: 261 | Peer: DISCONNECTED
+Accepted: 2292/10000 | Pending: 295 | Peer: DISCONNECTED
+Accepted: 2326/10000 | Pending: 327 | Peer: CONNECTED
+Accepted: 2358/10000 | Pending: 329 | Peer: CONNECTED
+Accepted: 2390/10000 | Pending: 329 | Peer: CONNECTED
+Accepted: 2423/10000 | Pending: 333 | Peer: CONNECTED
+Accepted: 2455/10000 | Pending: 337 | Peer: CONNECTED
+Accepted: 2488/10000 | Pending: 337 | Peer: CONNECTED
+Accepted: 2520/10000 | Pending: 340 | Peer: CONNECTED
+Accepted: 2553/10000 | Pending: 341 | Peer: CONNECTED
+Accepted: 2586/10000 | Pending: 344 | Peer: CONNECTED
+Accepted: 2619/10000 | Pending: 347 | Peer: CONNECTED
+Accepted: 2652/10000 | Pending: 348 | Peer: CONNECTED
+Accepted: 2684/10000 | Pending: 350 | Peer: CONNECTED
+Accepted: 2718/10000 | Pending: 330 | Peer: CONNECTED
+Accepted: 2751/10000 | Pending: 309 | Peer: CONNECTED
+Accepted: 2783/10000 | Pending: 284 | Peer: CONNECTED
+Accepted: 2816/10000 | Pending: 264 | Peer: CONNECTED
+Accepted: 2849/10000 | Pending: 249 | Peer: CONNECTED
+Accepted: 2881/10000 | Pending: 237 | Peer: CONNECTED
+Accepted: 2915/10000 | Pending: 223 | Peer: CONNECTED
+Accepted: 2949/10000 | Pending: 206 | Peer: CONNECTED
+Accepted: 2983/10000 | Pending: 190 | Peer: CONNECTED
+Accepted: 3015/10000 | Pending: 175 | Peer: CONNECTED
+Accepted: 3048/10000 | Pending: 159 | Peer: CONNECTED
+Accepted: 3081/10000 | Pending: 144 | Peer: CONNECTED
+Accepted: 3113/10000 | Pending: 127 | Peer: CONNECTED
+Accepted: 3145/10000 | Pending: 112 | Peer: CONNECTED
+Accepted: 3179/10000 | Pending: 94 | Peer: CONNECTED
+Accepted: 3211/10000 | Pending: 78 | Peer: CONNECTED
+Accepted: 3243/10000 | Pending: 63 | Peer: CONNECTED
+Accepted: 3276/10000 | Pending: 46 | Peer: CONNECTED
+Accepted: 3309/10000 | Pending: 29 | Peer: CONNECTED
+Accepted: 3341/10000 | Pending: 13 | Peer: CONNECTED
+Accepted: 3374/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 3407/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3439/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3471/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 3505/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3537/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 3569/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3602/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3635/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3667/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 3701/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 3733/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 3767/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3799/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3832/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3865/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3897/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3930/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 3963/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 3996/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4028/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 4062/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4094/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4128/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4160/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4193/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4225/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 4258/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4291/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4323/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4355/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 4389/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4421/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4454/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4486/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 4518/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4552/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4584/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4618/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4650/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4684/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4716/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4748/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 4780/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4814/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4847/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 4880/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 4913/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4945/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 4978/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5011/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5044/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5076/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5109/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5143/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 5175/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5207/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 5241/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5273/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5305/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5337/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5371/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5403/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5436/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5468/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5501/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5535/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5567/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5599/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 5633/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5665/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5699/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5731/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5764/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5797/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5829/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 5862/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5896/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5928/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 5960/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 5993/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6026/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6058/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6090/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6123/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6156/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6188/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6221/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6254/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6286/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6319/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6352/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6384/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6417/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6449/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6483/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6515/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6547/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6580/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6613/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6645/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6678/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6710/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6744/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6776/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6809/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 6842/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6874/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 6906/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6940/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 6972/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7004/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 7037/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7071/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7103/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 7137/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7169/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7202/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7234/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7266/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7299/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7332/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7365/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7397/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7429/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7462/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7495/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7527/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7560/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7594/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7626/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7659/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7692/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7725/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7757/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 7789/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 7822/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 7855/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7888/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7921/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7953/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 7987/10000 | Pending: 2 | Peer: CONNECTED
+[PASSED] Both clients accepted data during outage
+[PASSED] Peer connection restored
+
+PHASE 3: Sending after reconnection
+Accepted: 8000/10000 | Pending: 1 | Peer: CONNECTED
+Accepted: 8032/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8064/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 8098/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8130/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8163/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8195/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8227/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 8260/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8293/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8325/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8359/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8391/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8424/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8456/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8489/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8521/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8554/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8587/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8620/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8652/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8686/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8718/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8751/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8785/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8817/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8849/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8881/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 8913/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 8947/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 8980/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9012/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9044/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9077/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9109/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9141/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9174/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9207/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9239/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 9274/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9306/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9339/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9371/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 9405/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9438/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9470/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9502/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 9535/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 9568/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9601/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9633/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9666/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9699/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9731/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 9765/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 9797/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9829/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9863/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 9895/10000 | Pending: 2 | Peer: CONNECTED
+Accepted: 9928/10000 | Pending: 3 | Peer: CONNECTED
+Accepted: 9961/10000 | Pending: 4 | Peer: CONNECTED
+Accepted: 9994/10000 | Pending: 2 | Peer: CONNECTED
+
+Waiting for remaining acknowledgments...
+[PASSED] All 10000 messages acknowledged
+
+PHASE 4: Verifying replicated data
+
+====================================
+ RECONNECT STRESS TEST RESULTS
+====================================
+Expected messages: 10000
+Accepted messages: 10000
+Verified messages: 10000
+Observed outage (seconds): 10.01
+R1 accepted during outage (sampled): 161
+R2 accepted during outage (sampled): 161
+Peak pending during outage (sampled): 323
+Remaining pending messages: 0
+Delivery time (seconds): 308.48
+Effective throughput (messages/sec): 32.42
+Lost messages: 0
+Duplicate messages: 0
+Data ordering: CORRECT
+Data integrity: CORRECT
+====================================
+ RECONNECT STRESS TEST PASSED
+====================================
