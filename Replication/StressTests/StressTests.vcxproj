@@ -161,6 +161,7 @@
     <ClCompile Include="StressEnvironment.cpp" />
     <ClCompile Include="StressSupport.cpp" />
     <ClCompile Include="StressTests.cpp" />
+    <ClCompile Include="ThroughputStressTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.vcxproj">
@@ -177,6 +178,7 @@
     <ClInclude Include="ReconnectStressTest.h" />
     <ClInclude Include="StressEnvironment.h" />
     <ClInclude Include="StressSupport.h" />
+    <ClInclude Include="ThroughputStressTest.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

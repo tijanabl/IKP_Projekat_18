@@ -1,4 +1,5 @@
 #include "ReconnectStressTest.h"
+#include "ThroughputStressTest.h"
 
 #include "../Networking/SocketUtils.h"
 
@@ -47,7 +48,8 @@ int wmain(int argc, wchar_t* argv[])
     {
         std::cerr
             << "Usage: StressTests.exe "
-            << "reconnect [Process.exe path]"
+            << "reconnect|throughput1|throughput5|throughput10 "
+            << "[Process.exe path]"
             << std::endl;
 
         return 1;
@@ -58,7 +60,10 @@ int wmain(int argc, wchar_t* argv[])
         ? std::wstring(argv[1])
         : L"reconnect";
 
-    if (mode != L"reconnect")
+    if (mode != L"reconnect" &&
+        mode != L"throughput1" &&
+        mode != L"throughput5" &&
+        mode != L"throughput10")
     {
         std::cerr
             << "Unknown stress test."
@@ -99,8 +104,26 @@ int wmain(int argc, wchar_t* argv[])
 
     try
     {
-        successful =
-            RunReconnectStressTest(processPath);
+        if (mode == L"reconnect")
+        {
+            successful =
+                RunReconnectStressTest(processPath);
+        }
+        else if (mode == L"throughput1")
+        {
+            successful =
+                RunThroughputStressTest(processPath, 1);
+        }
+        else if (mode == L"throughput5")
+        {
+            successful =
+                RunThroughputStressTest(processPath, 5);
+        }
+        else if (mode == L"throughput10")
+        {
+            successful =
+                RunThroughputStressTest(processPath, 10);
+        }
     }
     catch (const std::exception& exception)
     {

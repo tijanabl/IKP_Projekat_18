@@ -81,6 +81,9 @@
     <ClCompile Include="ReconnectStressTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ThroughputStressTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="StressSupport.h">
@@ -90,6 +93,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ReconnectStressTest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ThroughputStressTest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
